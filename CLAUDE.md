@@ -38,11 +38,12 @@ Antworten an Anabel bitte immer **auf Deutsch**.
 
 ## Kunden – Regeln
 - In die große Kundenliste kommen alle Kunden, für die sie je gearbeitet hat, in unterschiedlichen Größen.
-- **Konkurrenten nie gemeinsam nennen:** entweder Porsche oder Mercedes-Benz (aktuell **Porsche**), entweder Bosch oder Kärcher (aktuell **Kärcher**).
+- **Porsche und Mercedes-Benz** dürfen beide in der großen Kundenliste stehen (Mercedes mit Bildern vom Winter-Shooting). In der **Job-Tabelle 2026** steht nur einer von beiden (aktuell **Porsche**).
+- Bosch oder Kärcher: nie gemeinsam nennen (aktuell **Kärcher**).
 - Die Job-Tabelle zeigt nur Jobs von **2026**. Kunden aus 2025 stehen nur in der großen Liste.
 - Geberit kam über Vida Models.
 
-Aktuelle Kundenliste: Porsche, Kloster Kitchen, Lidl, Schöffel, The Female Company, Barilla, Kübler, VAYA Resorts, Kärcher, Josef Seibel, Waschbär, UBS, BLACKROLL, PP Berlin, Geberit, Speidel, Ochsner Sport, Schüller Küchen, MINI, Pfister, moor&mehr Bio-Kurhotel, Schindler, Hoffmann Eyewear, SSB Stuttgart, Bacana Play (Portugal), RadKULTUR, Baselland Transport.
+Aktuelle Kundenliste: Porsche, Kloster Kitchen, Lidl, Mercedes-Benz, Schöffel, The Female Company, Barilla, Kübler, VAYA Resorts, Kärcher, Josef Seibel, Waschbär, UBS, BLACKROLL, PP Berlin, Geberit, Speidel, Ochsner Sport, Schüller Küchen, MINI, Pfister, moor&mehr Bio-Kurhotel, Schindler, Hoffmann Eyewear, SSB Stuttgart, Bacana Play (Portugal), RadKULTUR, Baselland Transport.
 
 Jobs 2026: Porsche (PAG Classic Certified), Kübler Workwear (Kampagne VIZION), Kärcher, Baselland Transport (Imagebilder), moor&mehr Bio-Kurhotel, Ochsner Sport, Pfister Möbel (Film), PP Berlin (Video und Foto für Taschen), SSB Stuttgarter Straßenbahnen (Kampagne).
 

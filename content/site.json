@@ -261,6 +261,16 @@
       "size": "3"
     },
     {
+      "name": "Mercedes-Benz",
+      "size": "3",
+      "images": [
+        "img/mercedes-benz-1.jpg",
+        "img/mercedes-benz-2.jpg",
+        "img/mercedes-benz-3.jpg",
+        "img/mercedes-benz-4.jpg"
+      ]
+    },
+    {
       "name": "Schöffel",
       "size": "2"
     },
