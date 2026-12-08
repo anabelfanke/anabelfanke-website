@@ -357,7 +357,12 @@
     },
     {
       "name": "moor&mehr Bio-Kurhotel",
-      "size": "1"
+      "size": "1",
+      "images": [
+        "img/moor-und-mehr-1.jpg",
+        "img/moor-und-mehr-2.jpg",
+        "img/moor-und-mehr-3.jpg"
+      ]
     },
     {
       "name": "Schindler",
