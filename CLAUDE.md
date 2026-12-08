@@ -1,4 +1,4 @@
-# Projekt: anabelfanke.com – Portfolio-Website
+# Projekt: anabelfankemodel – Portfolio-Website
 
 Diese Datei fasst alles zusammen, was im Chat besprochen wurde, damit Claude Code den vollen Stand kennt.
 Antworten an Anabel bitte immer **auf Deutsch**.
@@ -14,10 +14,15 @@ Antworten an Anabel bitte immer **auf Deutsch**.
 - Hosting geplant auf **Netlify**:
   - Netlify Forms: Das Formular `anfrage` schickt Anfragen per E-Mail an Anabel.
   - Netlify Identity und Git Gateway für den Admin-Bereich.
-  - Netlify Image CDN (`/.netlify/images?...`) wird nur auf netlify.app oder anabelfanke.com genutzt.
+  - Netlify Image CDN (`/.netlify/images?...`) wird nur auf netlify.app oder der anabelfankemodel-Domain genutzt.
 - **Admin-Bereich** unter `/admin` (Decap CMS, `admin/config.yml`): Anabel kann dort selbst Bilder hochladen und sortieren und Kunden, Jobs, Eckdaten und den Showreel-Link pflegen. Gespeichert wird direkt als Commit in dieses Repo.
 - Bilder liegen in `img/` und sind auf etwa 1000×1500 px verkleinert (Querformat 1400 px breit), JPEG-Qualität 80.
 - Außerhalb von Netlify fällt das Formular auf mailto:hello@anabelfanke.com zurück.
+
+## Domains
+- **anabelfankemodel** (Endung noch offen) ist die Model-Website (dieses Repo).
+- **anabelfanke.com** ist Anabels Yoga- und Pilates-Website. Der Footer-Link „Coaching · Yoga & Pilates“ führt dorthin (1:1 Coachings, auch mit Yoga und Pilates).
+- E-Mail bleibt hello@anabelfanke.com.
 
 ## Eckdaten (Stand Chat)
 - Größe 172 cm · Konfektion 36 · Schuhe 39
@@ -49,11 +54,11 @@ Kampagnenbild: UBS × Locarno Film Festival.
 
 ## Offene Punkte
 1. Netlify einrichten: Repo importieren, Identity und Git Gateway aktivieren, Anabel einladen, Formular-Benachrichtigung an ihre Mail einstellen.
-2. Domain anabelfanke.com mit Netlify verbinden.
+2. Domain anabelfankemodel (Endung klären) mit Netlify verbinden und in `admin/config.yml` (site_url, display_url) eintragen.
 3. Impressum: Adresse, Telefon und ggf. USt-IdNr. fehlen noch.
 4. Datenschutzerklärung (z. B. über einen Generator) einfügen.
-5. Links für Filmmakers, IMDb und Coaching im Footer fehlen.
-6. Showreel-Link (Anabel schneidet es selbst).
+5. ~~Footer-Links~~ erledigt: Filmmakers und IMDb entfernt (Anabel ist dort nicht), Coaching verlinkt auf anabelfanke.com.
+6. Showreel-Link (Anabel schneidet es selbst). Solange das Feld leer ist, sind der Bereich und der Menüpunkt ausgeblendet; sie kann den Link später im Admin eintragen.
 7. Weitere Fotos und Polas, ggf. mit Fotografen-Credits (z. B. Dennis Rethers).
 8. Optional: Sprachumschalter DE/EN.
 9. Keine erfundenen Aussagen auf der Seite (z. B. keine Antwortzeit-Versprechen).
