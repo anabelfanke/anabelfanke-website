@@ -266,7 +266,12 @@
     },
     {
       "name": "The Female Company",
-      "size": "1"
+      "size": "1",
+      "images": [
+        "img/female-company-1.jpg",
+        "img/female-company-2.jpg",
+        "img/female-company-3.jpg"
+      ]
     },
     {
       "name": "Barilla",
