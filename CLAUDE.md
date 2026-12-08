@@ -1,0 +1,59 @@
+# Projekt: anabelfanke.com – Portfolio-Website
+
+Diese Datei fasst alles zusammen, was im Chat besprochen wurde, damit Claude Code den vollen Stand kennt.
+Antworten an Anabel bitte immer **auf Deutsch**.
+
+## Ziel
+- Einfache Portfolio-Seite mit Bildern, für **Direktbuchungen** (Produktionen, Art Buyer, Kunden).
+- Wird in Anabels Weihnachtsmail an Produktionen und Art Buyer verlinkt (die Mail an Agenturen läuft separat).
+- **Keine Agenturliste** auf der Seite, nur der Hinweis „Agenturvertretung auf Anfrage“.
+- Vorbild für die Funktionen: hueseyinsezgin.kinsta.cloud (Kundenliste, Anfrageformular, Sedcard-Builder mit PDF, Ablauf, FAQ, Showreel, Footer-Links).
+
+## Technik
+- Statische Seite: `index.html` (CSS und JS inline) lädt alle Inhalte aus `content/site.json`.
+- Hosting geplant auf **Netlify**:
+  - Netlify Forms: Das Formular `anfrage` schickt Anfragen per E-Mail an Anabel.
+  - Netlify Identity und Git Gateway für den Admin-Bereich.
+  - Netlify Image CDN (`/.netlify/images?...`) wird nur auf netlify.app oder anabelfanke.com genutzt.
+- **Admin-Bereich** unter `/admin` (Decap CMS, `admin/config.yml`): Anabel kann dort selbst Bilder hochladen und sortieren und Kunden, Jobs, Eckdaten und den Showreel-Link pflegen. Gespeichert wird direkt als Commit in dieses Repo.
+- Bilder liegen in `img/` und sind auf etwa 1000×1500 px verkleinert (Querformat 1400 px breit), JPEG-Qualität 80.
+- Außerhalb von Netlify fällt das Formular auf mailto:hello@anabelfanke.com zurück.
+
+## Eckdaten (Stand Chat)
+- Größe 172 cm · Konfektion 36 · Schuhe 39
+- Haare Braun · Augen Grün-blau
+- Spielalter 25–40
+- Sprachen: Deutsch, Englisch, Spanisch (gut)
+- Dialekt: Schwäbisch
+- Führerschein: Klasse B
+- Wohnmöglichkeiten: Köln, Berlin, Stuttgart, München, Augsburg
+- Special Skills: Yoga, Fußball, Pilates
+- Base: Deutschland, Schweiz, Portugal & Kolumbien, worldwide available
+- Instagram: @anabelfanke
+
+## Kunden – Regeln
+- In die große Kundenliste kommen alle Kunden, für die sie je gearbeitet hat, in unterschiedlichen Größen.
+- **Konkurrenten nie gemeinsam nennen:** entweder Porsche oder Mercedes-Benz (aktuell **Porsche**), entweder Bosch oder Kärcher (aktuell **Kärcher**).
+- Die Job-Tabelle zeigt nur Jobs von **2026**. Kunden aus 2025 stehen nur in der großen Liste.
+- Geberit kam über Vida Models.
+
+Aktuelle Kundenliste: Porsche, Kloster Kitchen, Lidl, Schöffel, The Female Company, Barilla, Kübler, VAYA Resorts, Kärcher, Josef Seibel, Waschbär, UBS, BLACKROLL, PP Berlin, Geberit, Speidel, Ochsner Sport, Schüller Küchen, MINI, Pfister, moor&mehr Bio-Kurhotel, Schindler, Hoffmann Eyewear, SSB Stuttgart, Bacana Play (Portugal), RadKULTUR, Baselland Transport.
+
+Jobs 2026: Porsche (PAG Classic Certified), Kübler Workwear (Kampagne VIZION), Kärcher, Baselland Transport (Imagebilder), moor&mehr Bio-Kurhotel, Ochsner Sport, Pfister Möbel (Film), PP Berlin (Video und Foto für Taschen), SSB Stuttgarter Straßenbahnen (Kampagne).
+
+Kampagnenbild: UBS × Locarno Film Festival.
+
+## Bilder
+- Es sollen nur die besten Bilder verwendet werden, mit Abwechslung (Studio, Beach, Sport, Commercial, Beauty).
+- Weitere Bilder und Polas kommen noch.
+
+## Offene Punkte
+1. Netlify einrichten: Repo importieren, Identity und Git Gateway aktivieren, Anabel einladen, Formular-Benachrichtigung an ihre Mail einstellen.
+2. Domain anabelfanke.com mit Netlify verbinden.
+3. Impressum: Adresse, Telefon und ggf. USt-IdNr. fehlen noch.
+4. Datenschutzerklärung (z. B. über einen Generator) einfügen.
+5. Links für Filmmakers, IMDb und Coaching im Footer fehlen.
+6. Showreel-Link (Anabel schneidet es selbst).
+7. Weitere Fotos und Polas, ggf. mit Fotografen-Credits (z. B. Dennis Rethers).
+8. Optional: Sprachumschalter DE/EN.
+9. Keine erfundenen Aussagen auf der Seite (z. B. keine Antwortzeit-Versprechen).
