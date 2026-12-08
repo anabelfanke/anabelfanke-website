@@ -4,8 +4,8 @@ backend:
 locale: de
 media_folder: img
 public_folder: img
-site_url: https://anabelfanke.com
-display_url: https://anabelfanke.com
+site_url: https://anabelfankemodel.com
+display_url: https://anabelfankemodel.com
 collections:
   - name: seite
     label: Website

@@ -266,7 +266,7 @@ details p{margin:10px 0 0;color:var(--mute);max-width:70ch}
 <script>
 {
 const start=D=>{
-const pic=src=>/netlify\.app$|anabelfankemodel\.[a-z]+$/.test(location.hostname)&&/^img\//.test(src)?"/.netlify/images?url=/"+encodeURI(src)+"&w=1400":src;
+const pic=src=>/netlify\.app$|anabelfankemodel\.com$/.test(location.hostname)&&/^img\//.test(src)?"/.netlify/images?url=/"+encodeURI(src)+"&w=1400":src;
 const G={hero:D.hero||[],book:(D.gallery||[]).map(g=>g.image),polas:D.polas||[]};
 const wide={book:(D.gallery||[]).map((g,i)=>g.wide?i:-1).filter(i=>i>=0)};
 const stats=(D.stats||[]).map(x=>[x.label,x.value,x.full]);
@@ -289,7 +289,7 @@ form.addEventListener("submit",e=>{e.preventDefault();const v=id=>document.getEl
 if(!v("f-name")||!/^\S+@\S+\.\S+$/.test(v("f-mail"))){ok.textContent="Bitte Name und eine gültige E-Mail-Adresse eintragen.";ok.classList.add("on");return}
 const body=["Name: "+v("f-name"),"Firma: "+v("f-firm"),"E-Mail: "+v("f-mail"),"Projekt: "+v("f-type"),"Zeitraum: "+v("f-date"),"Ort: "+v("f-loc"),"Nutzung: "+v("f-use"),"",v("f-msg")].join("\n");
 const href="mailto:hello@anabelfanke.com?subject="+encodeURIComponent("Booking-Anfrage: "+v("f-type"))+"&body="+encodeURIComponent(body);
-if(/netlify\.app$|anabelfankemodel\.[a-z]+$/.test(location.hostname)){fetch("/",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams(new FormData(form)).toString()}).then(r=>{if(!r.ok)throw 0;ok.textContent="Danke! Deine Anfrage ist angekommen, ich melde mich bald.";ok.classList.add("on");form.reset()}).catch(()=>{ok.textContent="Das hat leider nicht geklappt. Bitte schreib direkt an hello@anabelfanke.com.";ok.classList.add("on")});return}
+if(/netlify\.app$|anabelfankemodel\.com$/.test(location.hostname)){fetch("/",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams(new FormData(form)).toString()}).then(r=>{if(!r.ok)throw 0;ok.textContent="Danke! Deine Anfrage ist angekommen, ich melde mich bald.";ok.classList.add("on");form.reset()}).catch(()=>{ok.textContent="Das hat leider nicht geklappt. Bitte schreib direkt an hello@anabelfanke.com.";ok.classList.add("on")});return}
 ok.innerHTML="";ok.append("Danke! Deine Anfrage ist vorbereitet. Falls sich dein Mailprogramm nicht öffnet, schreib bitte an hello@anabelfanke.com.");ok.classList.add("on");location.href=href});
 /* Sedcard-Builder: Bilder mit Themen. src leer = Platzhalter */
 const themes=[["mix","Mix"],["commercial","Commercial"],["fashion","Fashion"],["portrait","Portrait"],["sport","Sport & Yoga"]];
@@ -318,7 +318,7 @@ document.getElementById("bn").onclick=()=>show(cur+1);
 box.addEventListener("click",e=>{if(e.target===box)box.classList.remove("on")});
 document.addEventListener("keydown",e=>{if(!box.classList.contains("on"))return;if(e.key==="Escape")box.classList.remove("on");if(e.key==="ArrowLeft")show(cur-1);if(e.key==="ArrowRight")show(cur+1)});
 };
-if(/netlify\.app$|anabelfankemodel\.[a-z]+$/.test(location.hostname)){const w=document.createElement("script");w.src="https://identity.netlify.com/v1/netlify-identity-widget.js";w.onload=()=>{const n=window.netlifyIdentity;if(n)n.on("init",u=>{if(!u)n.on("login",()=>{location.href="/admin/"})})};document.head.append(w)}
+if(/netlify\.app$|anabelfankemodel\.com$/.test(location.hostname)){const w=document.createElement("script");w.src="https://identity.netlify.com/v1/netlify-identity-widget.js";w.onload=()=>{const n=window.netlifyIdentity;if(n)n.on("init",u=>{if(!u)n.on("login",()=>{location.href="/admin/"})})};document.head.append(w)}
 fetch("content/site.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(start).catch(()=>{document.getElementById("top").insertAdjacentHTML("beforeend",'<p class="note">Inhalte konnten nicht geladen werden.</p>')});
 }
 </script>
