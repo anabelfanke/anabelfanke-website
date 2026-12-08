@@ -1,0 +1,92 @@
+backend:
+  name: git-gateway
+  branch: main
+locale: de
+media_folder: img
+public_folder: img
+site_url: https://anabelfanke.com
+display_url: https://anabelfanke.com
+collections:
+  - name: seite
+    label: Website
+    files:
+      - name: inhalte
+        label: Bilder, Kunden & Eckdaten
+        file: content/site.json
+        format: json
+        fields:
+          - label: Titelbilder (oben, das erste wird groß)
+            name: hero
+            widget: list
+            min: 3
+            max: 3
+            field: {label: Bild, name: image, widget: image}
+          - label: Portfolio
+            name: gallery
+            widget: list
+            summary: "{{fields.image}}"
+            hint: Reihenfolge per Ziehen ändern. „Breit“ macht ein Bild doppelt so breit (gut für Querformate).
+            fields:
+              - {label: Bild, name: image, widget: image}
+              - {label: Breit, name: wide, widget: boolean, default: false}
+          - label: Polaroids (leer = Bereich ausgeblendet)
+            name: polas
+            widget: list
+            required: false
+            field: {label: Bild, name: image, widget: image}
+          - label: Showreel-Link (YouTube oder Vimeo)
+            name: showreel
+            widget: string
+            required: false
+          - label: Eckdaten
+            name: stats
+            widget: list
+            summary: "{{fields.label}}: {{fields.value}}"
+            fields:
+              - {label: Bezeichnung, name: label, widget: string}
+              - {label: Wert, name: value, widget: string}
+              - {label: Ganze Breite (für lange Texte), name: full, widget: boolean, default: false}
+          - label: Sedcard-Bilder
+            name: sedcard
+            widget: list
+            summary: "{{fields.image}}"
+            fields:
+              - {label: Bild, name: image, widget: image}
+              - label: Themen
+                name: themes
+                widget: select
+                multiple: true
+                options:
+                  - {label: Commercial, value: commercial}
+                  - {label: Fashion, value: fashion}
+                  - {label: Portrait, value: portrait}
+                  - {label: Sport & Yoga, value: sport}
+          - label: Kampagnenbild neben der Kundenliste
+            name: campaign
+            widget: object
+            required: false
+            fields:
+              - {label: Bild, name: image, widget: image, required: false}
+              - {label: Bildunterschrift, name: caption, widget: string, required: false}
+          - label: Kunden
+            name: clients
+            widget: list
+            summary: "{{fields.name}}"
+            fields:
+              - {label: Name, name: name, widget: string}
+              - label: Schriftgröße
+                name: size
+                widget: select
+                default: "2"
+                options:
+                  - {label: Groß, value: "3"}
+                  - {label: Mittel, value: "2"}
+                  - {label: Klein, value: "1"}
+          - label: Aktuelle Jobs
+            name: jobs
+            widget: list
+            summary: "{{fields.client}} · {{fields.year}}"
+            fields:
+              - {label: Kunde, name: client, widget: string}
+              - {label: Job, name: job, widget: string}
+              - {label: Jahr, name: year, widget: string}

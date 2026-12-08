@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anabel Fanke Model</title>
+<meta name="claude:search" content="Entwurf einer schlichten Model-Portfolio-Website mit großem Namen, Bildergalerie, Kundenliste, Polaroids, Sedcard-Builder mit PDF-Export und Maßen, Showreel, Buchungsablauf, FAQ, Anfrageformular und Impressum für Direktbuchungen. Weiß und schwarz, viel Luft, wie ein gedrucktes Model-Book oder eine Sedcard.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE elegant, ruhig, viel Luft
+   IDEA ein gedrucktes Model-Book / eine Sedcard: großer Name, Bilder randlos, Maße als feine Zeile
+   PICTURE die Bilder selbst: ein Titelbild groß, daneben zwei Hochformate
+   COLOUR reines Weiß, fast Schwarz, warmes Steingrau für Flächen; nachts #121110
+   TYPE Instrument Serif für den Namen, Inter Tight für alles andere
+   LAYOUT Laptop: Name oben über die Breite, darunter Bildreihe 2:1:1; Telefon: Name, ein Bild, dann Raster */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121110);--ink:light-dark(#161514,#f2efea);--mute:light-dark(#6b6762,#a39e97);--stone:light-dark(#e9e5df,#24221f);--stone2:light-dark(#d9d3ca,#2f2c28);--line:light-dark(#e4e0da,#2c2a27)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Inter Tight",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(4vw,16px)}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;min-height:60px}
+.logo{font:24px/1 "Instrument Serif",Georgia,serif;text-decoration:none}
+.links{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:15px}
+.links a{text-decoration:none;color:var(--mute);padding:8px 0}
+.links a:hover,.links a:focus-visible{color:var(--ink)}
+header{padding-top:clamp(32px,5vw,72px)}
+h1{font:400 clamp(56px,12vw,168px)/.92 "Instrument Serif",Georgia,serif;letter-spacing:-.03em;margin:0}
+.sub{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 32px;margin:18px 0 28px;color:var(--mute);font-size:17px}
+.sub b{color:var(--ink);font-weight:500}
+.hero{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr);gap:10px}
+.ph{position:relative;overflow:hidden;background:linear-gradient(160deg,var(--stone),var(--stone2));aspect-ratio:3/4;cursor:zoom-in;border:0;padding:0;width:100%;display:block}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ph span{position:absolute;left:12px;bottom:10px;font-size:13px;color:var(--mute)}
+.ph:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.hero .ph:first-child{aspect-ratio:4/5;grid-row:span 1}
+.hero .ph:not(:first-child){aspect-ratio:auto;height:100%}
+section{padding-block:clamp(48px,7vw,104px)}
+h2{font:400 clamp(36px,5vw,52px)/1.05 "Instrument Serif",Georgia,serif;letter-spacing:-.02em;margin:0 0 24px}
+.head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px;margin-bottom:8px}
+.head p{margin:0 0 24px;color:var(--mute);max-width:46ch}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.grid .wide{grid-column:span 2;aspect-ratio:auto}
+.grid .wide img{object-position:60% 40%}
+.hero .ph img{object-position:50% 25%}
+.polas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(24px,5vw,72px);align-items:start}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5em,1fr));border-top:1px solid var(--ink)}
+.stats div{padding:14px 0 16px;border-bottom:1px solid var(--line)}
+.stats dt{font-size:13px;color:var(--mute)}
+.stats dd{margin:2px 0 0;font:400 30px/1.1 "Instrument Serif",Georgia,serif;overflow-wrap:anywhere}
+.stats dd.blank{color:var(--mute)}
+.note{font-size:13px;color:var(--mute);margin-top:14px}
+.ags{display:grid;grid-template-columns:repeat(auto-fit,minmax(14em,1fr));gap:0 32px;border-top:1px solid var(--ink)}
+.ag{padding:18px 0;border-bottom:1px solid var(--line)}
+.ag strong{display:block;font:400 26px/1.15 "Instrument Serif",Georgia,serif}
+.ag span{color:var(--mute);font-size:15px}
+.dark{background:var(--ink);color:var(--bg)}
+.dark .mute{color:color-mix(in srgb,var(--bg) 65%,var(--ink))}
+.contact{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:end}
+.big{font:400 clamp(30px,5vw,60px)/1.05 "Instrument Serif",Georgia,serif;letter-spacing:-.02em;text-decoration:none;overflow-wrap:anywhere;border-bottom:1px solid currentColor}
+.contact ul{list-style:none;margin:0;padding:0;font-size:17px}
+.contact li{padding:10px 0;border-bottom:1px solid color-mix(in srgb,var(--bg) 25%,transparent)}
+footer{padding-block:28px;font-size:14px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;margin-top:clamp(40px,6vw,72px);border-top:1px solid color-mix(in srgb,var(--bg) 20%,transparent)}
+.fl{display:flex;flex-wrap:wrap;gap:6px 24px}
+.fl a,.fl span{text-decoration:none;padding:6px 0}
+.fl a:hover{text-decoration:underline}
+.fl span{opacity:.55}
+.reel{position:relative;aspect-ratio:16/9;background:linear-gradient(160deg,var(--stone),var(--stone2));display:flex;align-items:center;justify-content:center}
+.reel b{width:76px;height:76px;border-radius:50%;background:var(--bg);display:grid;place-items:center}
+.reel b::after{content:"";border-left:20px solid var(--ink);border-top:12px solid transparent;border-bottom:12px solid transparent;margin-left:5px}
+.reel span{position:absolute;left:14px;bottom:12px;font-size:13px;color:var(--mute)}
+.legal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,5vw,72px);font-size:15px}
+.legal h3{font:400 28px/1.1 "Instrument Serif",Georgia,serif;margin:0 0 12px}
+.legal p{margin:0 0 10px;color:var(--mute)}
+.blank{border-bottom:1px dashed var(--mute);padding:0 2px}
+@media(max-width:760px){.legal{grid-template-columns:minmax(0,1fr)}}
+.box{position:fixed;inset:0;z-index:10;background:rgba(10,9,8,.94);display:none;align-items:center;justify-content:center;padding:56px 16px}
+.box.on{display:flex}
+.box .ph{max-height:100%;height:min(86svh,1100px);width:auto;aspect-ratio:3/4;cursor:default}
+.box button.x,.box button.nv{position:absolute;background:none;border:0;color:#f2efea;font:28px/1 "Inter Tight",sans-serif;min-width:44px;min-height:44px;cursor:pointer}
+.x{top:8px;right:8px}.prev{left:4px;top:50%}.next{right:4px;top:50%}
+.clients{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(24px,5vw,72px);align-items:start}
+.logos{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 26px;font-family:"Instrument Serif",Georgia,serif;line-height:1.15;margin:0;padding:0;list-style:none}
+.logos .z3{font-size:clamp(34px,4.4vw,52px)}
+.logos .z2{font-size:clamp(24px,3vw,34px)}
+.logos .z1{font-size:clamp(18px,2vw,23px);color:var(--mute)}
+.jobs{width:100%;border-collapse:collapse;margin-top:28px;font-size:15px}
+.jobs td{padding:11px 0;border-top:1px solid var(--line);vertical-align:top}
+.jobs td:first-child{font-weight:500;padding-right:16px}
+.jobs td:last-child{text-align:right;color:var(--mute);white-space:nowrap;padding-left:12px}
+.tear{margin:0;max-width:420px}
+.tear img{width:100%;display:block}
+.tear figcaption{font-size:13px;color:var(--mute);margin-top:8px}
+.older{color:var(--mute);font-size:15px;margin-top:16px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;counter-reset:st}
+.steps div{background:var(--stone);padding:22px 22px 26px}
+.steps strong{display:block;font:400 28px/1.1 "Instrument Serif",Georgia,serif;margin-bottom:6px}
+.steps p{margin:0;color:var(--mute)}
+.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px}
+.form label{display:grid;gap:6px;font-size:14px;color:var(--mute)}
+.form .full{grid-column:1/-1}
+.form input,.form select,.form textarea{font:16px/1.4 "Inter Tight",sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--stone2);padding:12px;min-height:46px;width:100%}
+.form textarea{min-height:120px;resize:vertical}
+.form input:focus-visible,.form select:focus-visible,.form textarea:focus-visible{outline:2px solid var(--ink);outline-offset:1px}
+.btn{font:500 16px "Inter Tight",sans-serif;background:var(--ink);color:var(--bg);border:0;padding:14px 26px;min-height:48px;cursor:pointer;justify-self:start}
+.btn:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.ok{display:none;grid-column:1/-1;background:var(--stone);padding:16px}
+.ok.on{display:block}
+details{border-top:1px solid var(--line);padding:16px 0}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:500;font-size:17px;min-height:28px}
+details p{margin:10px 0 0;color:var(--mute);max-width:70ch}
+@media(max-width:760px){.clients{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.form{grid-template-columns:minmax(0,1fr)}}
+.sbar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+.chips,.acts{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:500 15px "Inter Tight",sans-serif;background:none;color:var(--ink);border:1px solid var(--stone2);border-radius:99px;padding:10px 18px;min-height:44px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.btn{border-radius:99px}
+.btn.ghost{background:none;color:var(--ink);border:1px solid var(--ink)}
+.scard{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);background:light-dark(#fff,#1b1a18);box-shadow:0 0 0 1px var(--line);max-width:1100px;margin:0 auto}
+.smain .ph{aspect-ratio:3/4;height:100%;cursor:default}
+.smain .ph img,.sthumbs .ph img{object-position:50% 25%}
+.sinfo{padding:clamp(20px,3.5vw,44px);display:flex;flex-direction:column;gap:18px}
+.sname{font:400 clamp(40px,5vw,64px)/1 "Instrument Serif",Georgia,serif;letter-spacing:-.02em}
+.srole{color:var(--mute);margin-top:-10px}
+.scard .stats{grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:0 20px}
+.scard .stats div{padding:9px 0 10px}
+.scard .stats dd{font-size:22px}
+.sthumbs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:auto}
+.sthumbs .ph{cursor:pointer}
+.scontact{font-size:14px;color:var(--mute)}
+@media(max-width:760px){.scard{grid-template-columns:minmax(0,1fr)}}
+@page{size:A4 landscape;margin:8mm}
+@media print{body *{visibility:hidden}#scard,#scard *{visibility:visible}#scard{position:absolute;left:0;top:0;width:100%;max-width:none;box-shadow:none;grid-template-columns:1fr 1.15fr}nav{display:none}}
+@media(max-width:760px){.polas{grid-template-columns:repeat(2,minmax(0,1fr))}.card,.contact{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.hero .ph:first-child{grid-column:1/-1}.hero .ph:not(:first-child){aspect-ratio:3/4;height:auto}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.grid .wide{grid-column:1/-1;aspect-ratio:4/3}.links{gap:2px 14px;font-size:14px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><a class="logo" href="#top">Anabel Fanke</a>
+<div class="links"><a href="#portfolio">Portfolio</a><a href="#showreel">Showreel</a><a href="#kunden">Kunden</a><a href="#sedcard">Sedcard</a><a href="#ablauf">Ablauf</a><a href="#faq">FAQ</a><a href="#kontakt">Anfrage</a></div></div></nav>
+
+<header id="top" class="wrap">
+<h1>Anabel Fanke</h1>
+<div class="sub"><span><b>Model</b> · Fashion, Commercial, Beauty</span><span>Based in Deutschland, Schweiz, Portugal &amp; Kolumbien · worldwide available</span></div>
+<div class="hero" data-g="hero"></div>
+</header>
+
+<section id="portfolio" class="wrap">
+<div class="head"><h2>Portfolio</h2><p>Eine Auswahl aktueller Arbeiten. Klick auf ein Bild öffnet es groß.</p></div>
+<div class="grid" data-g="book"></div>
+</section>
+
+<section id="showreel" class="wrap" style="padding-top:0">
+<div class="head"><h2>Showreel</h2><p>Ausschnitte aus Kampagnen, Werbefilmen und Unternehmensfilmen.</p></div>
+<div class="reel" role="img" aria-label="Platzhalter für das Showreel"><b></b><span>Showreel, etwa 60 bis 90 Sekunden</span></div>
+</section>
+
+<section id="kunden" class="wrap" style="padding-top:0">
+<div class="clients">
+<div><h2>Kunden &amp; Kampagnen</h2><p style="color:var(--mute);margin:0 0 20px;max-width:40ch">Kampagnen, Filme und Shootings der letzten Jahre, in Deutschland, der Schweiz und Portugal.</p><figure class="tear" id="tear"><img alt="Kampagnenbild mit Anabel Fanke" loading="lazy"><figcaption>UBS × Locarno Film Festival</figcaption></figure></div>
+<div><ul class="logos" id="logos"></ul>
+<p class="note" style="margin-top:32px">Aktuelle Jobs 2026</p><table class="jobs" style="margin-top:4px"><tbody id="jobs"></tbody></table>
+</div>
+</div>
+</section>
+
+<section id="polas" class="wrap" style="padding-top:0">
+<div class="head"><h2>Polaroids</h2><p>Natürlich, ohne Make-up, aktuell.</p></div>
+<div class="polas" data-g="polas"></div>
+</section>
+
+<section id="sedcard" class="wrap" style="padding-top:0">
+<div class="head"><h2>Sedcard</h2><p>Die passende Sedcard für dein Projekt: Thema wählen, Bilder mischen oder einzeln austauschen und als PDF speichern.</p></div>
+<div class="sbar">
+<div class="chips" id="chips" role="group" aria-label="Thema"></div>
+<div class="acts"><button class="btn ghost" id="mix" type="button">Neu mischen</button><button class="btn" id="pdf" type="button">Als PDF speichern</button></div>
+</div>
+<p class="note" id="pnote" style="margin:10px 0 18px">Klick auf ein kleines Bild tauscht es aus.</p>
+<div class="scard" id="scard">
+<div class="smain" id="smain"></div>
+<div class="sinfo">
+<div class="sname">Anabel Fanke</div>
+<div class="srole">Model · Schauspiel · Commercial</div>
+<dl class="stats" id="stats"></dl>
+<div class="sthumbs" id="sthumbs"></div>
+<div class="scontact">hello@anabelfanke.com · @anabelfanke · worldwide available</div>
+</div>
+</div>
+</section>
+
+
+<section id="ablauf" class="wrap" style="padding-top:0">
+<div class="head"><h2>So läuft eine Buchung</h2><p>Direkt, unkompliziert und für Produktionen weltweit.</p></div>
+<div class="steps">
+<div><strong>Anfrage</strong><p>Projekt, Zeitraum, Ort und Nutzung über das Formular oder per Mail.</p></div>
+<div><strong>Option &amp; Casting</strong><p>Ich halte dir den Termin frei. Bei Bedarf schicke ich aktuelle Polas oder ein Selftape.</p></div>
+<div><strong>Buchung</strong><p>Wir bestätigen Gage, Buyout und Callsheet.</p></div>
+</div>
+</section>
+
+<section id="faq" class="wrap" style="padding-top:0">
+<div class="clients">
+<div><h2>Häufige Fragen</h2></div>
+<div>
+<details><summary>Wo kann ich dich buchen?</summary><p>Meine Basis ist Deutschland, die Schweiz, Portugal und Kolumbien. Für Projekte reise ich weltweit.</p></details>
+<details><summary>Kann ich dich direkt buchen?</summary><p>Ja. Schreib mir über das Anfrageformular oder per Mail, dann bespreche ich alles direkt mit dir.</p></details>
+<details><summary>Wie werden Nutzungsrechte geregelt?</summary><p>Buyouts richten sich nach Medium, Gebiet und Laufzeit. Schick mir die geplante Nutzung mit, dann bekommst du ein passendes Angebot.</p></details>
+<details><summary>Bekomme ich aktuelle Polas oder eine Sedcard?</summary><p>Gerne. Aktuelle Polas und meine Sedcard schicke ich dir auf Anfrage als PDF.</p></details>
+</div>
+</div>
+</section>
+
+<section id="kontakt" class="dark">
+<div class="wrap contact">
+<div><h2>Kontakt</h2><p class="mute" style="margin:0 0 18px">Für Anfragen und Direktbuchungen, weltweit. Schreib mir per Mail oder über das Formular.</p>
+<a class="big" href="mailto:hello@anabelfanke.com">hello@anabelfanke.com</a></div>
+<ul><li>Instagram: <a href="https://www.instagram.com/anabelfanke/">@anabelfanke</a></li><li>Base: Deutschland, Schweiz, Portugal, Kolumbien</li><li>Worldwide available</li><li>Agenturvertretung auf Anfrage</li></ul>
+</div>
+<div class="wrap" style="margin-top:clamp(32px,5vw,56px)">
+<form class="form" id="form" name="anfrage" method="POST" data-netlify="true" netlify-honeypot="bot" novalidate><input type="hidden" name="form-name" value="anfrage"><p hidden><label>Nicht ausfüllen <input name="bot"></label></p>
+<label>Name<input id="f-name" name="name" required autocomplete="name"></label>
+<label>Firma / Produktion<input id="f-firm" name="firma" autocomplete="organization"></label>
+<label>E-Mail<input id="f-mail" name="email" type="email" required autocomplete="email"></label>
+<label>Projektart<select id="f-type" name="projekt"><option>Kampagne / Commercial</option><option>Fashion / E-Com</option><option>Film / Werbespot</option><option>Social Content</option><option>Sonstiges</option></select></label>
+<label>Zeitraum<input id="f-date" name="zeitraum" placeholder="z.B. 12.–14. März 2027"></label>
+<label>Ort<input id="f-loc" name="ort"></label>
+<label class="full">Nutzung / Buyout<input id="f-use" name="nutzung" placeholder="Medium, Gebiet, Laufzeit"></label>
+<label class="full">Nachricht<textarea id="f-msg" name="nachricht"></textarea></label>
+<button class="btn" type="submit">Anfrage senden</button>
+<div class="ok" id="ok" role="status"></div>
+</form>
+</div>
+<footer class="wrap mute"><span>© 2026 Anabel Fanke · Model, Deutschland · Schweiz · Portugal · Kolumbien · worldwide</span>
+<div class="fl"><a href="https://www.instagram.com/anabelfanke/">Instagram</a><span title="Link fehlt noch">Filmmakers</span><span title="Link fehlt noch">IMDb</span><span title="Link fehlt noch">Coaching</span><a href="#impressum">Impressum</a><a href="#datenschutz">Datenschutz</a></div></footer>
+</section>
+
+
+<section class="wrap" id="impressum" style="padding-bottom:24px">
+<div class="legal">
+<div><h3>Impressum</h3>
+<p>Angaben gemäß § 5 DDG</p>
+<p>Anabel Fanke<br><span class="blank">Straße und Hausnummer</span><br><span class="blank">PLZ und Ort</span><br><span class="blank">Land</span></p>
+<p>E-Mail: hello@anabelfanke.com<br>Telefon: <span class="blank">optional</span></p>
+<p>USt-IdNr.: <span class="blank">falls vorhanden</span></p></div>
+<div id="datenschutz"><h3>Datenschutz</h3>
+<p>Hier kommt die Datenschutzerklärung hin. Sie sollte mit einem Generator für Deutschland und die Schweiz erstellt werden und das Anfrageformular, eingebettete Videos und das Hosting nennen.</p></div>
+</div>
+</section>
+
+<div class="box" id="box" role="dialog" aria-modal="true" aria-label="Bildansicht">
+<button class="x" id="bx" aria-label="Schließen">×</button>
+<button class="nv prev" id="bp" aria-label="Vorheriges Bild">‹</button>
+<div class="ph" id="bimg"></div>
+<button class="nv next" id="bn" aria-label="Nächstes Bild">›</button>
+</div>
+
+<script>
+{
+const start=D=>{
+const pic=src=>/netlify\.app$|anabelfanke\.com$/.test(location.hostname)&&/^img\//.test(src)?"/.netlify/images?url=/"+encodeURI(src)+"&w=1400":src;
+const G={hero:D.hero||[],book:(D.gallery||[]).map(g=>g.image),polas:D.polas||[]};
+const wide={book:(D.gallery||[]).map((g,i)=>g.wide?i:-1).filter(i=>i>=0)};
+const stats=(D.stats||[]).map(x=>[x.label,x.value,x.full]);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const all=[];
+const tile=(src,i,cls)=>{const n=all.push(src)-1;return `<button class="ph ${cls||""}" data-i="${n}" aria-label="Bild ${n+1} öffnen">${src?`<img src="${esc(pic(src))}" alt="Anabel Fanke, Bild ${n+1}" loading="lazy">`:`<span>Foto ${n+1}</span>`}</button>`};
+for(const el of document.querySelectorAll("[data-g]")){const k=el.dataset.g;if(!G[k].length){const sec=el.closest("section");if(sec)sec.hidden=true;continue}el.innerHTML=G[k].map((s,i)=>tile(s,i,(wide[k]||[]).includes(i)?"wide":"")).join("")}
+document.getElementById("stats").innerHTML=stats.map(([k,v,f])=>`<div${f?' style="grid-column:1/-1"':""}><dt>${esc(k)}</dt><dd class="${v==="—"?"blank":""}">${esc(v)}</dd></div>`).join("");
+const logos=(D.clients||[]).map(c=>[c.name,c.size||"2"]);
+const jobs=(D.jobs||[]).map(j=>[j.client,j.job,j.year]);
+const cp=D.campaign||{};const tear=document.getElementById("tear");
+if(cp.image){tear.querySelector("img").src=pic(cp.image);tear.querySelector("figcaption").textContent=cp.caption||""}else tear.hidden=true;
+const sr=(D.showreel||"").trim();
+if(sr){const yt=sr.match(/(?:youtu\.be\/|v=|shorts\/)([\w-]{6,})/),vm=sr.match(/vimeo\.com\/(\d+)/);const src=yt?"https://www.youtube-nocookie.com/embed/"+yt[1]:vm?"https://player.vimeo.com/video/"+vm[1]:"";if(src){const f=document.createElement("iframe");f.src=src;f.title="Showreel";f.allow="fullscreen; picture-in-picture";f.style.cssText="position:absolute;inset:0;width:100%;height:100%;border:0";const r=document.querySelector(".reel");r.innerHTML="";r.removeAttribute("role");r.append(f)}}
+document.getElementById("logos").innerHTML=logos.map(([l,z])=>`<li class="z${z}">${esc(l)}</li>`).join("");
+document.getElementById("jobs").innerHTML=jobs.map(([a,b,c])=>`<tr><td>${esc(a)}</td><td style="color:var(--mute)">${esc(b)}</td><td>${esc(c)}</td></tr>`).join("");
+const form=document.getElementById("form"),ok=document.getElementById("ok");
+form.addEventListener("submit",e=>{e.preventDefault();const v=id=>document.getElementById(id).value.trim();
+if(!v("f-name")||!/^\S+@\S+\.\S+$/.test(v("f-mail"))){ok.textContent="Bitte Name und eine gültige E-Mail-Adresse eintragen.";ok.classList.add("on");return}
+const body=["Name: "+v("f-name"),"Firma: "+v("f-firm"),"E-Mail: "+v("f-mail"),"Projekt: "+v("f-type"),"Zeitraum: "+v("f-date"),"Ort: "+v("f-loc"),"Nutzung: "+v("f-use"),"",v("f-msg")].join("\n");
+const href="mailto:hello@anabelfanke.com?subject="+encodeURIComponent("Booking-Anfrage: "+v("f-type"))+"&body="+encodeURIComponent(body);
+if(/netlify\.app$|anabelfanke\.com$/.test(location.hostname)){fetch("/",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams(new FormData(form)).toString()}).then(r=>{if(!r.ok)throw 0;ok.textContent="Danke! Deine Anfrage ist angekommen, ich melde mich bald.";ok.classList.add("on");form.reset()}).catch(()=>{ok.textContent="Das hat leider nicht geklappt. Bitte schreib direkt an hello@anabelfanke.com.";ok.classList.add("on")});return}
+ok.innerHTML="";ok.append("Danke! Deine Anfrage ist vorbereitet. Falls sich dein Mailprogramm nicht öffnet, schreib bitte an hello@anabelfanke.com.");ok.classList.add("on");location.href=href});
+/* Sedcard-Builder: Bilder mit Themen. src leer = Platzhalter */
+const themes=[["mix","Mix"],["commercial","Commercial"],["fashion","Fashion"],["portrait","Portrait"],["sport","Sport & Yoga"]];
+const pics=(D.sedcard||[]).map((x,i)=>({src:pic(x.image),t:(x.themes||[]).join(" "),n:i+1}));
+let theme="mix",sel=[];
+const pool=()=>pics.filter(p=>theme==="mix"||p.t.includes(theme));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const sph=(p,i)=>`<div class="ph"${i!=null?` role="button" tabindex="0" data-s="${i}" aria-label="Bild austauschen"`:""}>${p.src?`<img src="${esc(p.src)}" alt="Anabel Fanke">`:`<span>Sedcard-Foto ${p.n}</span>`}</div>`;
+const drawCard=()=>{document.getElementById("smain").innerHTML=sph(sel[0]);document.getElementById("sthumbs").innerHTML=sel.slice(1).map((p,i)=>sph(p,i+1)).join("")};
+const mix=()=>{const pl=shuffle(pool());sel=[0,1,2,3].map(i=>pl[i%pl.length]);drawCard()};
+const swap=i=>{const pl=pool().filter(p=>!sel.includes(p));if(!pl.length)return;sel[i]=pl[Math.floor(Math.random()*pl.length)];drawCard()};
+const chips=document.getElementById("chips");
+const drawChips=()=>{chips.innerHTML=themes.map(([k,l])=>`<button class="chip" type="button" data-t="${k}" aria-pressed="${k===theme}">${l}</button>`).join("")};
+chips.addEventListener("click",e=>{const b=e.target.closest("[data-t]");if(!b)return;theme=b.dataset.t;drawChips();mix()});
+document.getElementById("sthumbs").addEventListener("click",e=>{const t=e.target.closest("[data-s]");if(t)swap(+t.dataset.s)});
+document.getElementById("sthumbs").addEventListener("keydown",e=>{const t=e.target.closest("[data-s]");if(t&&(e.key==="Enter"||e.key===" ")){e.preventDefault();swap(+t.dataset.s)}});
+document.getElementById("mix").onclick=mix;
+document.getElementById("pdf").onclick=()=>{try{window.print()}catch(err){}document.getElementById("pnote").textContent="Im Druckfenster „Als PDF sichern“ wählen. In dieser Vorschau ist Drucken gesperrt, auf deiner eigenen Domain funktioniert es."};
+drawChips();mix();
+const box=document.getElementById("box"),bimg=document.getElementById("bimg");let cur=0;
+const show=i=>{cur=(i+all.length)%all.length;const s=all[cur];bimg.innerHTML=s?`<img src="${esc(pic(s))}" alt="Anabel Fanke, Bild ${cur+1}">`:`<span>Foto ${cur+1}</span>`;box.classList.add("on")};
+document.addEventListener("click",e=>{const t=e.target.closest(".ph[data-i]");if(t)show(+t.dataset.i)});
+document.getElementById("bx").onclick=()=>box.classList.remove("on");
+document.getElementById("bp").onclick=()=>show(cur-1);
+document.getElementById("bn").onclick=()=>show(cur+1);
+box.addEventListener("click",e=>{if(e.target===box)box.classList.remove("on")});
+document.addEventListener("keydown",e=>{if(!box.classList.contains("on"))return;if(e.key==="Escape")box.classList.remove("on");if(e.key==="ArrowLeft")show(cur-1);if(e.key==="ArrowRight")show(cur+1)});
+};
+if(/netlify\.app$|anabelfanke\.com$/.test(location.hostname)){const w=document.createElement("script");w.src="https://identity.netlify.com/v1/netlify-identity-widget.js";w.onload=()=>{const n=window.netlifyIdentity;if(n)n.on("init",u=>{if(!u)n.on("login",()=>{location.href="/admin/"})})};document.head.append(w)}
+fetch("content/site.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(start).catch(()=>{document.getElementById("top").insertAdjacentHTML("beforeend",'<p class="note">Inhalte konnten nicht geladen werden.</p>')});
+}
+</script>
+</body>
+</html>

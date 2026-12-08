@@ -1,0 +1,407 @@
+{
+  "showreel": "",
+  "hero": [
+    "img/studio-cream.jpg",
+    "img/scarf-portrait.jpg",
+    "img/lace-crouch.jpg"
+  ],
+  "gallery": [
+    {
+      "image": "img/stripes-lying.jpg",
+      "wide": false
+    },
+    {
+      "image": "img/studio-smile-bw.jpg",
+      "wide": false
+    },
+    {
+      "image": "img/yoga-purple.jpg",
+      "wide": false
+    },
+    {
+      "image": "img/beach-wide.jpg",
+      "wide": true
+    },
+    {
+      "image": "img/lace-legs.jpg",
+      "wide": false
+    },
+    {
+      "image": "img/pink-laugh.jpg",
+      "wide": false
+    },
+    {
+      "image": "img/studio-arms-bw.jpg",
+      "wide": false
+    },
+    {
+      "image": "img/run.jpg",
+      "wide": false
+    },
+    {
+      "image": "img/knit-color.jpg",
+      "wide": false
+    },
+    {
+      "image": "img/beach-bw.jpg",
+      "wide": false
+    },
+    {
+      "image": "img/portrait-arm-bw.jpg",
+      "wide": false
+    }
+  ],
+  "polas": [],
+  "stats": [
+    {
+      "label": "Größe",
+      "value": "172 cm",
+      "full": false
+    },
+    {
+      "label": "Konfektion",
+      "value": "36",
+      "full": false
+    },
+    {
+      "label": "Schuhe",
+      "value": "39",
+      "full": false
+    },
+    {
+      "label": "Haare",
+      "value": "Braun",
+      "full": false
+    },
+    {
+      "label": "Augen",
+      "value": "Grün-blau",
+      "full": false
+    },
+    {
+      "label": "Spielalter",
+      "value": "25 – 40",
+      "full": false
+    },
+    {
+      "label": "Sprachen",
+      "value": "Deutsch · Englisch · Spanisch (gut)",
+      "full": true
+    },
+    {
+      "label": "Dialekt",
+      "value": "Schwäbisch",
+      "full": false
+    },
+    {
+      "label": "Führerschein",
+      "value": "Klasse B",
+      "full": false
+    },
+    {
+      "label": "Wohnmöglichkeiten",
+      "value": "Köln, Berlin, Stuttgart, München, Augsburg",
+      "full": true
+    },
+    {
+      "label": "Special Skills",
+      "value": "Yoga · Fußball · Pilates",
+      "full": true
+    }
+  ],
+  "sedcard": [
+    {
+      "image": "img/studio-cream.jpg",
+      "themes": [
+        "portrait",
+        "fashion"
+      ]
+    },
+    {
+      "image": "img/scarf-portrait.jpg",
+      "themes": [
+        "portrait"
+      ]
+    },
+    {
+      "image": "img/studio-arms-bw.jpg",
+      "themes": [
+        "portrait"
+      ]
+    },
+    {
+      "image": "img/portrait-arm-bw.jpg",
+      "themes": [
+        "portrait",
+        "sport"
+      ]
+    },
+    {
+      "image": "img/knit-bw.jpg",
+      "themes": [
+        "portrait",
+        "fashion"
+      ]
+    },
+    {
+      "image": "img/lace-crouch.jpg",
+      "themes": [
+        "fashion"
+      ]
+    },
+    {
+      "image": "img/lace-legs.jpg",
+      "themes": [
+        "fashion"
+      ]
+    },
+    {
+      "image": "img/stripes-lying.jpg",
+      "themes": [
+        "fashion"
+      ]
+    },
+    {
+      "image": "img/knit-color.jpg",
+      "themes": [
+        "fashion"
+      ]
+    },
+    {
+      "image": "img/rock-color.jpg",
+      "themes": [
+        "fashion"
+      ]
+    },
+    {
+      "image": "img/beach-bw.jpg",
+      "themes": [
+        "fashion"
+      ]
+    },
+    {
+      "image": "img/pink-laugh.jpg",
+      "themes": [
+        "commercial"
+      ]
+    },
+    {
+      "image": "img/knit-smile.jpg",
+      "themes": [
+        "commercial"
+      ]
+    },
+    {
+      "image": "img/studio-smile-bw.jpg",
+      "themes": [
+        "commercial",
+        "portrait"
+      ]
+    },
+    {
+      "image": "img/blanket-laugh.jpg",
+      "themes": [
+        "commercial"
+      ]
+    },
+    {
+      "image": "img/run.jpg",
+      "themes": [
+        "commercial",
+        "sport"
+      ]
+    },
+    {
+      "image": "img/yoga-purple.jpg",
+      "themes": [
+        "sport"
+      ]
+    },
+    {
+      "image": "img/stretch-purple.jpg",
+      "themes": [
+        "sport"
+      ]
+    },
+    {
+      "image": "img/yoga-stretch.jpg",
+      "themes": [
+        "sport"
+      ]
+    },
+    {
+      "image": "img/sport-profile.jpg",
+      "themes": [
+        "sport"
+      ]
+    },
+    {
+      "image": "img/sport-laugh.jpg",
+      "themes": [
+        "sport",
+        "commercial"
+      ]
+    }
+  ],
+  "campaign": {
+    "image": "img/ubs-campaign.jpg",
+    "caption": "UBS × Locarno Film Festival"
+  },
+  "clients": [
+    {
+      "name": "Porsche",
+      "size": "3"
+    },
+    {
+      "name": "Kloster Kitchen",
+      "size": "1"
+    },
+    {
+      "name": "Lidl",
+      "size": "3"
+    },
+    {
+      "name": "Schöffel",
+      "size": "2"
+    },
+    {
+      "name": "The Female Company",
+      "size": "1"
+    },
+    {
+      "name": "Barilla",
+      "size": "3"
+    },
+    {
+      "name": "Kübler",
+      "size": "2"
+    },
+    {
+      "name": "VAYA Resorts",
+      "size": "1"
+    },
+    {
+      "name": "Kärcher",
+      "size": "3"
+    },
+    {
+      "name": "Josef Seibel",
+      "size": "2"
+    },
+    {
+      "name": "Waschbär",
+      "size": "1"
+    },
+    {
+      "name": "UBS",
+      "size": "3"
+    },
+    {
+      "name": "BLACKROLL",
+      "size": "2"
+    },
+    {
+      "name": "PP Berlin",
+      "size": "1"
+    },
+    {
+      "name": "Geberit",
+      "size": "3"
+    },
+    {
+      "name": "Speidel",
+      "size": "1"
+    },
+    {
+      "name": "Ochsner Sport",
+      "size": "2"
+    },
+    {
+      "name": "Schüller Küchen",
+      "size": "1"
+    },
+    {
+      "name": "MINI",
+      "size": "3"
+    },
+    {
+      "name": "Pfister",
+      "size": "2"
+    },
+    {
+      "name": "moor&mehr Bio-Kurhotel",
+      "size": "1"
+    },
+    {
+      "name": "Schindler",
+      "size": "2"
+    },
+    {
+      "name": "Hoffmann Eyewear",
+      "size": "1"
+    },
+    {
+      "name": "SSB Stuttgart",
+      "size": "2"
+    },
+    {
+      "name": "Bacana Play",
+      "size": "1"
+    },
+    {
+      "name": "RadKULTUR",
+      "size": "2"
+    },
+    {
+      "name": "Baselland Transport",
+      "size": "1"
+    }
+  ],
+  "jobs": [
+    {
+      "client": "Porsche",
+      "job": "PAG Classic Certified",
+      "year": "2026"
+    },
+    {
+      "client": "Kübler Workwear",
+      "job": "Kampagne VIZION",
+      "year": "2026"
+    },
+    {
+      "client": "Kärcher",
+      "job": "Shooting",
+      "year": "2026"
+    },
+    {
+      "client": "Baselland Transport (BLT)",
+      "job": "Imagebilder",
+      "year": "2026"
+    },
+    {
+      "client": "moor&mehr Bio-Kurhotel",
+      "job": "Hotel-Shooting",
+      "year": "2026"
+    },
+    {
+      "client": "Ochsner Sport",
+      "job": "Online-Shootings",
+      "year": "2026"
+    },
+    {
+      "client": "Pfister Möbel",
+      "job": "Film",
+      "year": "2026"
+    },
+    {
+      "client": "PP Berlin",
+      "job": "Video und Foto für Taschen",
+      "year": "2026"
+    },
+    {
+      "client": "SSB Stuttgarter Straßenbahnen",
+      "job": "Kampagne",
+      "year": "2026"
+    }
+  ]
+}
