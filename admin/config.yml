@@ -1,5 +1,6 @@
 backend:
-  name: git-gateway
+  name: github
+  repo: anabelfanke/anabelfanke-website
   branch: main
 locale: de
 media_folder: img

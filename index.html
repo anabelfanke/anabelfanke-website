@@ -343,7 +343,6 @@ document.getElementById("bn").onclick=()=>show(cur+1);
 box.addEventListener("click",e=>{if(e.target===box)box.classList.remove("on")});
 document.addEventListener("keydown",e=>{if(!box.classList.contains("on"))return;if(e.key==="Escape")box.classList.remove("on");if(e.key==="ArrowLeft")show(cur-1);if(e.key==="ArrowRight")show(cur+1)});
 };
-if(/netlify\.app$|anabelfankemodel\.com$/.test(location.hostname)){const w=document.createElement("script");w.src="https://identity.netlify.com/v1/netlify-identity-widget.js";w.onload=()=>{const n=window.netlifyIdentity;if(n)n.on("init",u=>{if(!u)n.on("login",()=>{location.href="/admin/"})})};document.head.append(w)}
 fetch("content/site.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(start).catch(()=>{document.getElementById("top").insertAdjacentHTML("beforeend",'<p class="note">Inhalte konnten nicht geladen werden.</p>')});
 }
 </script>
