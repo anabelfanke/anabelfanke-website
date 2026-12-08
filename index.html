@@ -89,6 +89,20 @@ footer{padding-block:28px;font-size:14px;display:flex;flex-wrap:wrap;justify-con
 .logos .z3{font-size:clamp(34px,4.4vw,52px)}
 .logos .z2{font-size:clamp(24px,3vw,34px)}
 .logos .z1{font-size:clamp(18px,2vw,23px);color:var(--mute)}
+.cl{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em;text-decoration-color:var(--line)}
+.cl:hover,.cl:focus-visible{text-decoration-color:currentColor}
+.cl sup{font-family:"Inter Tight",sans-serif;font-size:.38em;margin-left:2px;color:var(--mute)}
+.jobs .cl{text-decoration-color:var(--mute)}
+.jd{border:0;padding:0;max-width:min(1100px,94vw);width:100%;max-height:92svh;background:var(--bg);color:var(--ink)}
+.jd::backdrop{background:rgba(10,9,8,.86)}
+.jd .jh{position:sticky;top:0;display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:20px 24px;background:var(--bg);border-bottom:1px solid var(--line);z-index:1}
+.jd h3{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:clamp(28px,3.4vw,42px);margin:0;line-height:1.1}
+.jd .jh p{margin:4px 0 0;color:var(--mute)}
+.jd .jx{background:none;border:0;color:inherit;font:28px/1 "Inter Tight",sans-serif;min-width:44px;min-height:44px;cursor:pointer}
+.jd .jg{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;padding:24px}
+.jd .jg img{width:100%;height:auto;display:block}
+.jd .jv{grid-column:1/-1;position:relative;aspect-ratio:16/9}
+.jd .jv iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .jobs{width:100%;border-collapse:collapse;margin-top:28px;font-size:15px}
 .jobs td{padding:11px 0;border-top:1px solid var(--line);vertical-align:top}
 .jobs td:first-child{font-weight:500;padding-right:16px}
@@ -256,6 +270,7 @@ details p{margin:10px 0 0;color:var(--mute);max-width:70ch}
 </div>
 </section>
 
+<dialog class="jd" id="jd" aria-labelledby="jdt"><div class="jh"><div><h3 id="jdt"></h3><p id="jdj"></p></div><button class="jx" id="jdx" aria-label="Schließen">×</button></div><div class="jg" id="jdg"></div></dialog>
 <div class="box" id="box" role="dialog" aria-modal="true" aria-label="Bildansicht">
 <button class="x" id="bx" aria-label="Schließen">×</button>
 <button class="nv prev" id="bp" aria-label="Vorheriges Bild">‹</button>
@@ -275,15 +290,25 @@ const all=[];
 const tile=(src,i,cls)=>{const n=all.push(src)-1;return `<button class="ph ${cls||""}" data-i="${n}" aria-label="Bild ${n+1} öffnen">${src?`<img src="${esc(pic(src))}" alt="Anabel Fanke, Bild ${n+1}" loading="lazy">`:`<span>Foto ${n+1}</span>`}</button>`};
 for(const el of document.querySelectorAll("[data-g]")){const k=el.dataset.g;if(!G[k].length){const sec=el.closest("section");if(sec)sec.hidden=true;continue}el.innerHTML=G[k].map((s,i)=>tile(s,i,(wide[k]||[]).includes(i)?"wide":"")).join("")}
 document.getElementById("stats").innerHTML=stats.map(([k,v,f])=>`<div${f?' style="grid-column:1/-1"':""}><dt>${esc(k)}</dt><dd class="${v==="—"?"blank":""}">${esc(v)}</dd></div>`).join("");
-const logos=(D.clients||[]).map(c=>[c.name,c.size||"2"]);
 const jobs=(D.jobs||[]).map(j=>[j.client,j.job,j.year]);
 const cp=D.campaign||{};const tear=document.getElementById("tear");
 if(cp.image){tear.querySelector("img").src=pic(cp.image);tear.querySelector("figcaption").textContent=cp.caption||""}else tear.hidden=true;
+const vid=u=>{const yt=String(u).match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{6,})/),vm=String(u).match(/vimeo\.com\/(?:video\/)?(\d+)/);return yt?"https://www.youtube-nocookie.com/embed/"+yt[1]:vm?"https://player.vimeo.com/video/"+vm[1]:""};
 const sr=(D.showreel||"").trim();
 if(!sr){const s=document.getElementById("showreel"),l=document.querySelector('.links a[href="#showreel"]');if(s)s.style.display="none";if(l)l.remove()}
-if(sr){const yt=sr.match(/(?:youtu\.be\/|v=|shorts\/)([\w-]{6,})/),vm=sr.match(/vimeo\.com\/(\d+)/);const src=yt?"https://www.youtube-nocookie.com/embed/"+yt[1]:vm?"https://player.vimeo.com/video/"+vm[1]:"";if(src){const f=document.createElement("iframe");f.src=src;f.title="Showreel";f.allow="fullscreen; picture-in-picture";f.style.cssText="position:absolute;inset:0;width:100%;height:100%;border:0";const r=document.querySelector(".reel");r.innerHTML="";r.removeAttribute("role");r.append(f)}}
-document.getElementById("logos").innerHTML=logos.map(([l,z])=>`<li class="z${z}">${esc(l)}</li>`).join("");
-document.getElementById("jobs").innerHTML=jobs.map(([a,b,c])=>`<tr><td>${esc(a)}</td><td style="color:var(--mute)">${esc(b)}</td><td>${esc(c)}</td></tr>`).join("");
+if(sr){const src=vid(sr);if(src){const f=document.createElement("iframe");f.src=src;f.title="Showreel";f.allow="fullscreen; picture-in-picture";f.style.cssText="position:absolute;inset:0;width:100%;height:100%;border:0";const r=document.querySelector(".reel");r.innerHTML="";r.removeAttribute("role");r.append(f)}}
+const CL=(D.clients||[]).map(c=>({...c,images:(c.images||[]).map(x=>typeof x==="string"?x:x&&x.image).filter(Boolean),videos:(c.videos||[]).map(x=>typeof x==="string"?x:x&&x.url).filter(x=>x&&vid(x))}));
+const has=c=>c&&(c.images.length||c.videos.length);
+const w1=s=>String(s).trim().split(/\s+/)[0].toLowerCase();
+const findCl=n=>CL.find(c=>has(c)&&w1(c.name)===w1(n));
+document.getElementById("logos").innerHTML=CL.map((c,i)=>`<li class="z${c.size||"2"}">${has(c)?`<button class="cl" data-cl="${i}" aria-haspopup="dialog">${esc(c.name)}<sup aria-hidden="true">↗</sup></button>`:esc(c.name)}</li>`).join("");
+document.getElementById("jobs").innerHTML=jobs.map(([a,b,c])=>{const k=findCl(a);return`<tr><td>${k?`<button class="cl" data-cl="${CL.indexOf(k)}" aria-haspopup="dialog">${esc(a)}</button>`:esc(a)}</td><td style="color:var(--mute)">${esc(b)}</td><td>${esc(c)}</td></tr>`}).join("");
+const jd=document.getElementById("jd");
+const openCl=i=>{const c=CL[i];if(!c)return;document.getElementById("jdt").textContent=c.name;document.getElementById("jdj").textContent=c.job||"";document.getElementById("jdg").innerHTML=c.videos.map(v=>`<div class="jv"><iframe src="${esc(vid(v))}" title="Video ${esc(c.name)}" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>`).join("")+c.images.map((s,k)=>`<img src="${esc(pic(s))}" alt="${esc(c.name)}, Bild ${k+1}" loading="lazy">`).join("");jd.showModal()};
+document.addEventListener("click",e=>{const b=e.target.closest("[data-cl]");if(b)openCl(+b.dataset.cl)});
+document.getElementById("jdx").onclick=()=>jd.close();
+jd.addEventListener("click",e=>{if(e.target===jd)jd.close()});
+jd.addEventListener("close",()=>{document.getElementById("jdg").innerHTML=""});
 const form=document.getElementById("form"),ok=document.getElementById("ok");
 form.addEventListener("submit",e=>{e.preventDefault();const v=id=>document.getElementById(id).value.trim();
 if(!v("f-name")||!/^\S+@\S+\.\S+$/.test(v("f-mail"))){ok.textContent="Bitte Name und eine gültige E-Mail-Adresse eintragen.";ok.classList.add("on");return}

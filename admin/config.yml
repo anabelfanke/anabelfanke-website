@@ -72,6 +72,7 @@ collections:
             name: clients
             widget: list
             summary: "{{fields.name}}"
+            hint: Kunden mit Bildern oder Videos sind auf der Website anklickbar und öffnen ein Fenster mit dem Material vom Job.
             fields:
               - {label: Name, name: name, widget: string}
               - label: Schriftgröße
@@ -82,6 +83,17 @@ collections:
                   - {label: Groß, value: "3"}
                   - {label: Mittel, value: "2"}
                   - {label: Klein, value: "1"}
+              - {label: "Job (z. B. Kampagne VIZION, optional)", name: job, widget: string, required: false}
+              - label: Bilder vom Job (optional – dann wird der Kunde anklickbar)
+                name: images
+                widget: list
+                required: false
+                field: {label: Bild, name: image, widget: image}
+              - label: Videos vom Job (YouTube- oder Vimeo-Link, optional)
+                name: videos
+                widget: list
+                required: false
+                field: {label: Link, name: url, widget: string}
           - label: Aktuelle Jobs
             name: jobs
             widget: list

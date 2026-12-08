@@ -294,7 +294,11 @@
     },
     {
       "name": "UBS",
-      "size": "3"
+      "size": "3",
+      "job": "Kampagne Locarno Film Festival",
+      "images": [
+        "img/ubs-campaign.jpg"
+      ]
     },
     {
       "name": "BLACKROLL",

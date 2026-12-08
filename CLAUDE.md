@@ -48,6 +48,11 @@ Jobs 2026: Porsche (PAG Classic Certified), Kübler Workwear (Kampagne VIZION), 
 
 Kampagnenbild: UBS × Locarno Film Festival.
 
+## Kunden anklickbar
+- Jeder Kunde kann im Admin optional einen Job-Titel, Bilder und Videos (YouTube- oder Vimeo-Links) bekommen. Dann wird er auf der Seite anklickbar und öffnet ein Fenster mit dem Material.
+- In der Job-Tabelle 2026 wird ein Eintrag anklickbar, wenn das erste Wort zum Kunden passt (z. B. „Kübler Workwear“ → „Kübler“).
+- Videos nicht als Datei hochladen (zu groß für das Repo), sondern auf YouTube oder Vimeo (gern „nicht gelistet“) und den Link eintragen.
+
 ## Bilder
 - Es sollen nur die besten Bilder verwendet werden, mit Abwechslung (Studio, Beach, Sport, Commercial, Beauty).
 - Weitere Bilder und Polas kommen noch.
