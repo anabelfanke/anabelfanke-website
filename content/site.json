@@ -272,7 +272,11 @@
     },
     {
       "name": "Schöffel",
-      "size": "2"
+      "size": "2",
+      "images": [
+        "img/schoeffel-1.jpg",
+        "img/schoeffel-2.jpg"
+      ]
     },
     {
       "name": "The Female Company",
