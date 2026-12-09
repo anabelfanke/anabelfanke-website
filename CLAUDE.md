@@ -55,6 +55,7 @@ Kampagnenbild: UBS × Locarno Film Festival.
 - Videos nicht als Datei hochladen (zu groß für das Repo), sondern auf YouTube oder Vimeo (gern „nicht gelistet“) und den Link eintragen.
 
 ## Bilder
+- Titelbilder: 1 bis 4, Anabel entscheidet selbst (sie mag 2 lieber als 3). Aufteilung im Admin wählbar: automatisch, alle gleich groß oder erstes groß.
 - Es sollen nur die besten Bilder verwendet werden, mit Abwechslung (Studio, Beach, Sport, Commercial, Beauty).
 - Weitere Bilder und Polas kommen noch.
 

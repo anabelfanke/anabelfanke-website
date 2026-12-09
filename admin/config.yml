@@ -16,12 +16,22 @@ collections:
         file: content/site.json
         format: json
         fields:
-          - label: Titelbilder (oben, das erste wird groß)
+          - label: Titelbilder (oben, 1 bis 4 Bilder)
             name: hero
             widget: list
-            min: 3
-            max: 3
+            min: 1
+            max: 4
+            hint: So viele Bilder, wie du oben haben möchtest (1 bis 4). Reihenfolge per Ziehen am ═ ändern.
             field: {label: Bild, name: image, widget: image}
+          - label: Titelbilder – Aufteilung
+            name: hero_layout
+            widget: select
+            required: false
+            default: auto
+            options:
+              - {label: "Automatisch (2 Bilder gleich groß, ab 3 Bildern das erste groß)", value: auto}
+              - {label: Alle gleich groß, value: gleich}
+              - {label: Erstes Bild groß, value: gross}
           - label: Portfolio
             name: gallery
             widget: list
