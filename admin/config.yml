@@ -5,8 +5,8 @@ backend:
 locale: de
 media_folder: img
 public_folder: img
-site_url: https://anabelfankemodel.com
-display_url: https://anabelfankemodel.com
+site_url: https://anabelfankemodel.netlify.app
+display_url: https://anabelfankemodel.netlify.app
 collections:
   - name: seite
     label: Website

@@ -15,7 +15,7 @@ Antworten an Anabel bitte immer **auf Deutsch**.
   - Netlify Forms: Das Formular `anfrage` schickt Anfragen per E-Mail an Anabel.
   - Admin-Login über GitHub (Decap-Backend `github`, OAuth-Provider in Netlify). Netlify Identity wird nicht mehr genutzt.
   - Netlify Image CDN (`/.netlify/images?...`) wird nur auf netlify.app oder anabelfankemodel.com genutzt.
-- **Admin-Bereich** unter `/admin` (Decap CMS, `admin/config.yml`): Anabel kann dort selbst Bilder hochladen und sortieren und Kunden, Jobs, Eckdaten und den Showreel-Link pflegen. Gespeichert wird direkt als Commit in dieses Repo.
+- **Admin-Bereich** unter `/admin` (rechts eine eigene Übersicht aller Bereiche mit nummerierten Bildern, siehe `admin/index.html`) (Decap CMS, `admin/config.yml`): Anabel kann dort selbst Bilder hochladen und sortieren und Kunden, Jobs, Eckdaten und den Showreel-Link pflegen. Gespeichert wird direkt als Commit in dieses Repo.
 - Bilder liegen in `img/` und sind auf etwa 1000×1500 px verkleinert (Querformat 1400 px breit), JPEG-Qualität 80.
 - Außerhalb von Netlify fällt das Formular auf mailto:hello@anabelfanke.com zurück.
 
@@ -60,7 +60,7 @@ Kampagnenbild: UBS × Locarno Film Festival.
 
 ## Offene Punkte
 1. Netlify: Seite ist importiert (anabelfankemodel.netlify.app, noch privat). Offen: GitHub-OAuth-App anlegen und in Netlify als OAuth-Provider eintragen, Formular-Erkennung und Mail-Benachrichtigung einschalten, Seite öffentlich schalten.
-2. Domain anabelfankemodel.com mit Netlify verbinden (in admin/config.yml schon eingetragen).
+2. Domain anabelfankemodel.com kaufen und mit Netlify verbinden, danach in admin/config.yml site_url und display_url von anabelfankemodel.netlify.app auf anabelfankemodel.com umstellen.
 3. Impressum: Adresse, Telefon und ggf. USt-IdNr. fehlen noch.
 4. Datenschutzerklärung (z. B. über einen Generator) einfügen.
 5. ~~Footer-Links~~ erledigt: Filmmakers und IMDb entfernt (Anabel ist dort nicht), Coaching verlinkt auf anabelfanke.com.
