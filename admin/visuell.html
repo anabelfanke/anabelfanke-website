@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Bilder anordnen · Anabel Fanke</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/sortablejs@1.15.6/Sortable.min.js"></script>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#161514;--mute:#6b6762;--line:#e9e5df;--stone:#efebe5;--acc:#2563eb}
+body{margin:0;font:15px/1.5 "Inter Tight",system-ui,sans-serif;color:var(--ink);background:#fff}
+.bar{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;padding:12px 20px;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line);backdrop-filter:blur(6px)}
+.bar b{font-weight:600}
+.bar .st{color:var(--mute);font-size:14px;margin-right:auto}
+.bar .st.dirty{color:#b45309}
+.btn{font:inherit;font-size:14px;border:1px solid var(--line);background:#fff;color:var(--ink);padding:8px 14px;border-radius:999px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn:hover{border-color:var(--ink)}
+.btn.pri{background:var(--ink);color:#fff;border-color:var(--ink)}
+.btn.pri:disabled{opacity:.35;cursor:default}
+.wrap{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:0;align-items:start}
+.page{padding:28px clamp(16px,4vw,56px) 120px;max-width:1240px}
+.lib{position:sticky;top:57px;height:calc(100vh - 57px);overflow:auto;border-left:1px solid var(--line);padding:16px;background:#faf9f7}
+.lib h3{margin:0 0 4px;font-size:14px}
+.lib p{margin:0 0 12px;color:var(--mute);font-size:13px}
+.lib .z{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;min-height:80px}
+.lib .t{aspect-ratio:3/4}
+.lib .t .tools,.lib .t .num{display:none}
+.name{font:400 clamp(56px,9vw,120px)/.9 "Instrument Serif",Georgia,serif;letter-spacing:-.02em;margin:10px 0 24px}
+h2{font:400 clamp(30px,4vw,44px)/1.05 "Instrument Serif",Georgia,serif;margin:56px 0 6px}
+.hint{color:var(--mute);font-size:14px;margin:0 0 14px}
+.z{min-height:120px;border:2px dashed transparent;border-radius:6px;transition:border-color .15s}
+.z.empty{border-color:var(--line);display:flex;align-items:center;justify-content:center;color:var(--mute);font-size:14px}
+.z.empty::after{content:"Bilder aus der Ablage rechts hierher ziehen"}
+.sortable-drag-over,.z:hover{border-color:#d9d3ca}
+.hero{display:grid;gap:10px}
+.hero.eq .t,.hero .t:first-child{aspect-ratio:4/5}
+.hero:not(.eq) .t:not(:first-child){aspect-ratio:auto;height:100%}
+.hero.n1 .t{aspect-ratio:3/2}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.grid .t.wide{grid-column:span 2;aspect-ratio:auto}
+.polas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.small{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;min-height:70px}
+.t{position:relative;background:var(--stone);overflow:hidden;aspect-ratio:3/4;cursor:grab;border-radius:2px;user-select:none}
+.t img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.t .num{position:absolute;left:8px;top:8px;background:var(--ink);color:#fff;font-size:12px;font-weight:600;padding:3px 8px;border-radius:10px}
+.t .tools{position:absolute;right:6px;top:6px;display:flex;gap:4px;opacity:0;transition:opacity .15s}
+.t:hover .tools,.t:focus-within .tools{opacity:1}
+.t .tools button{font:600 12px/1 "Inter Tight",sans-serif;border:0;background:rgba(255,255,255,.95);color:var(--ink);padding:6px 8px;border-radius:8px;cursor:pointer}
+.t .tools .w{display:none}
+.z-gallery .t .tools .w{display:block}
+.t.wide .tools .w{background:var(--ink);color:#fff}
+.t.new::after{content:"neu";position:absolute;left:8px;bottom:8px;background:var(--acc);color:#fff;font-size:11px;padding:2px 6px;border-radius:8px}
+.sortable-ghost{opacity:.35}
+.sortable-chosen{outline:3px solid var(--acc);outline-offset:-3px}
+.client{border-top:1px solid var(--line);padding:12px 0}
+.client .cn{font:400 24px/1.2 "Instrument Serif",Georgia,serif}
+.client .cj{color:var(--mute);margin-left:8px;font-size:14px}
+.client .small.empty::after{content:"Bilder vom Job hierher ziehen"}
+details summary{cursor:pointer;color:var(--mute);margin:8px 0}
+select{font:inherit;font-size:14px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.camp{max-width:320px}
+.camp .z{display:grid;grid-template-columns:1fr}
+.msg{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;font-size:14px;z-index:50;max-width:min(560px,92vw);display:none}
+.msg.on{display:block}
+.login{max-width:520px;margin:12vh auto;padding:24px;text-align:center}
+.login h1{font:400 44px/1.05 "Instrument Serif",Georgia,serif;margin:0 0 12px}
+.login p{color:var(--mute)}
+.drop{display:block;border:2px dashed #d9d3ca;border-radius:8px;padding:12px;text-align:center;color:var(--mute);font-size:13px;margin-bottom:12px;cursor:pointer}
+.drop.over{border-color:var(--acc);color:var(--acc)}
+@media(max-width:900px){.wrap{grid-template-columns:1fr}.lib{position:static;height:auto;border-left:0;border-top:1px solid var(--line)}.grid{grid-template-columns:repeat(2,1fr)}.small{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<div id="app"><div class="login"><h1>Lädt …</h1></div></div>
+<div class="msg" id="msg"></div>
+<script>
+const REPO = "anabelfanke/anabelfanke-website", BRANCH = "main", FILE = "content/site.json";
+const app = document.getElementById("app");
+let token = "", D = null, sha = "", dirty = false, uploads = [];
+
+const msg = (t, ms = 4000) => { const m = document.getElementById("msg"); m.textContent = t; m.classList.add("on"); clearTimeout(msg.t); if (ms) msg.t = setTimeout(() => m.classList.remove("on"), ms); };
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const b64dec = s => new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\n/g, "")), c => c.charCodeAt(0)));
+const b64enc = s => { const b = new TextEncoder().encode(s); let r = ""; for (let i = 0; i < b.length; i += 0x8000) r += String.fromCharCode.apply(null, b.subarray(i, i + 0x8000)); return btoa(r); };
+const raw = p => `https://raw.githubusercontent.com/${REPO}/${BRANCH}/${p}`;
+const thumb = p => /netlify\.app$|anabelfankemodel\.com$/.test(location.hostname) ? `/.netlify/images?url=/${encodeURI(p)}&w=500` : raw(p);
+
+// Login: nutzt die Anmeldung aus dem Admin-Bereich (/admin), sonst eigenes GitHub-Fenster über Netlify.
+function storedToken() {
+  for (const k of ["decap-cms-user", "netlify-cms-user"]) { try { const u = JSON.parse(localStorage.getItem(k) || "null"); if (u && u.token) return u.token; } catch (e) {} }
+  return "";
+}
+function popupLogin() {
+  return new Promise((res, rej) => {
+    const w = window.open(`https://api.netlify.com/auth?provider=github&site_id=${location.hostname}&scope=repo`, "Login", "width=960,height=640");
+    const h = e => {
+      if (e.origin !== "https://api.netlify.com") return;
+      if (e.data === "authorizing:github") { w && w.postMessage(e.data, e.origin); return; }
+      const m = String(e.data).match(/^authorization:github:(success|error):([\s\S]*)$/);
+      if (!m) return;
+      window.removeEventListener("message", h);
+      if (m[1] === "success") { const t = JSON.parse(m[2]).token; localStorage.setItem("decap-cms-user", JSON.stringify({token: t, backendName: "github"})); res(t); } else rej(new Error(m[2]));
+    };
+    window.addEventListener("message", h);
+  });
+}
+async function gh(path, opt = {}) {
+  const r = await fetch("https://api.github.com/repos/" + REPO + path, {...opt, headers: {Authorization: "token " + token, Accept: "application/vnd.github+json", ...(opt.headers || {})}});
+  if (!r.ok) { const e = new Error("GitHub " + r.status); e.status = r.status; throw e; }
+  return r.json();
+}
+
+function showLogin(text) {
+  app.innerHTML = `<div class="login"><h1>Bilder anordnen</h1><p>${esc(text || "Bitte einmal mit GitHub anmelden.")}</p><p><button class="btn pri" id="lg">Mit GitHub anmelden</button></p><p><a href="/admin/">Zurück zum Admin-Bereich</a></p></div>`;
+  document.getElementById("lg").onclick = async () => { try { token = await popupLogin(); load(); } catch (e) { msg("Anmeldung hat nicht geklappt: " + e.message); } };
+}
+
+async function load() {
+  try {
+    const f = await gh(`/contents/${FILE}?ref=${BRANCH}&t=${Date.now()}`);
+    sha = f.sha; D = JSON.parse(b64dec(f.content));
+    let lib = [];
+    try { lib = (await gh(`/contents/img?ref=${BRANCH}&t=${Date.now()}`)).filter(x => x.type === "file" && /\.(jpe?g|png|webp|gif)$/i.test(x.name)).map(x => x.path); } catch (e) {}
+    render(lib);
+  } catch (e) {
+    if (e.status === 401 || e.status === 403 || e.status === 404) { localStorage.removeItem("decap-cms-user"); token = ""; showLogin("Die Anmeldung ist abgelaufen. Bitte neu anmelden."); }
+    else showLogin("Laden hat nicht geklappt (" + e.message + ").");
+  }
+}
+
+function tile(p, extra = {}) {
+  const src = extra.src || thumb(p);
+  return `<div class="t${extra.wide ? " wide" : ""}${extra.src ? " new" : ""}" data-p="${esc(p)}" data-themes="${esc(JSON.stringify(extra.themes || []))}">`
+    + `<img src="${esc(src)}" alt="" loading="lazy" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='${esc(raw(p))}'}">`
+    + `<span class="num"></span><span class="tools"><button type="button" class="w" data-act="wide" title="Doppelt so breit">breit</button><button type="button" data-act="del" title="Aus diesem Bereich entfernen">✕</button></span></div>`;
+}
+
+function render(lib) {
+  const clients = D.clients || [];
+  app.innerHTML = `
+  <div class="bar">
+    <b>Bilder anordnen</b>
+    <span class="st" id="st">Ziehen zum Verschieben · ✕ entfernt ein Bild aus dem Bereich</span>
+    <a class="btn" href="/" target="_blank" rel="noopener">Website ansehen ↗</a>
+    <a class="btn" href="/admin/">Texte &amp; Kunden (Admin)</a>
+    <button class="btn pri" id="save" disabled>Veröffentlichen</button>
+  </div>
+  <div class="wrap">
+  <main class="page">
+    <div class="name">Anabel Fanke</div>
+    <p class="hint">Titelbilder (1 bis 4) · Aufteilung:
+      <select id="lay"><option value="auto">Automatisch</option><option value="gleich">Alle gleich groß</option><option value="gross">Erstes Bild groß</option></select></p>
+    <div class="z hero" data-zone="hero" data-max="4">${(D.hero || []).map(p => tile(p)).join("")}</div>
+
+    <h2>Portfolio</h2>
+    <p class="hint">Mit „breit“ wird ein Bild doppelt so breit (gut für Querformate).</p>
+    <div class="z grid z-gallery" data-zone="gallery">${(D.gallery || []).map(g => tile(g.image, {wide: g.wide})).join("")}</div>
+
+    <h2>Polaroids</h2>
+    <p class="hint">Leer lassen, dann ist der Bereich auf der Website ausgeblendet.</p>
+    <div class="z polas" data-zone="polas">${(D.polas || []).map(p => tile(p)).join("")}</div>
+
+    <h2>Kunden</h2>
+    <div class="camp"><p class="hint">Kampagnenbild neben der Kundenliste</p>
+      <div class="z" data-zone="campaign" data-max="1">${D.campaign && D.campaign.image ? tile(D.campaign.image) : ""}</div></div>
+    <p class="hint" style="margin-top:20px">Bilder vom Job: Kunden mit Bildern sind auf der Website anklickbar. Videos und Job-Titel trägst du im Admin ein.</p>
+    ${clients.map((c, i) => (c.images || []).length ? clientRow(c, i) : "").join("")}
+    <details><summary>Weitere Kunden ohne Bilder (${clients.filter(c => !(c.images || []).length).length}) – aufklappen, um Bilder hinzuzufügen</summary>
+      ${clients.map((c, i) => (c.images || []).length ? "" : clientRow(c, i)).join("")}
+    </details>
+
+    <h2>Sedcard</h2>
+    <p class="hint">Bilder für den Sedcard-Builder. Themen (Commercial, Fashion …) stellst du im Admin ein.</p>
+    <div class="z grid" data-zone="sedcard">${(D.sedcard || []).map(s => tile(s.image, {themes: s.themes})).join("")}</div>
+  </main>
+  <aside class="lib">
+    <h3>Bildablage</h3>
+    <p>Alle Bilder. Zieh ein Bild auf die Seite, um es dort einzusetzen. Ein Bild kann an mehreren Stellen stehen.</p>
+    <label class="drop" id="drop">+ Neue Bilder hochladen<br><small>werden automatisch verkleinert</small><input type="file" id="file" accept="image/*" multiple hidden></label>
+    <div class="z" data-zone="lib">${lib.map(p => tile(p)).join("")}</div>
+  </aside>
+  </div>`;
+
+  document.getElementById("lay").value = D.hero_layout || "auto";
+  document.getElementById("lay").onchange = () => { mark(); refresh(); };
+
+  for (const z of document.querySelectorAll(".z")) {
+    const isLib = z.dataset.zone === "lib";
+    Sortable.create(z, {
+      group: isLib ? {name: "b", pull: "clone", put: false} : {name: "b", pull: true, put: to => !to.el.dataset.max || to.el.children.length < +to.el.dataset.max},
+      sort: !isLib, animation: 150, forceFallback: true, fallbackOnBody: true, ghostClass: "sortable-ghost", chosenClass: "sortable-chosen",
+      onSort: () => { if (!isLib) { mark(); refresh(); } },
+      onAdd: e => { if (e.to.dataset.zone !== "gallery") e.item.classList.remove("wide"); }
+    });
+  }
+  app.addEventListener("click", e => {
+    const b = e.target.closest("button[data-act]"); if (!b) return;
+    const t = b.closest(".t"); if (!t || t.closest('[data-zone="lib"]')) return;
+    if (b.dataset.act === "del") t.remove(); else t.classList.toggle("wide");
+    mark(); refresh();
+  });
+  document.getElementById("save").onclick = save;
+  const file = document.getElementById("file"), drop = document.getElementById("drop");
+  file.onchange = () => addFiles(file.files);
+  drop.addEventListener("dragover", e => { if (e.dataTransfer.types.includes("Files")) { e.preventDefault(); drop.classList.add("over"); } });
+  drop.addEventListener("dragleave", () => drop.classList.remove("over"));
+  drop.addEventListener("drop", e => { e.preventDefault(); drop.classList.remove("over"); addFiles(e.dataTransfer.files); });
+  refresh();
+}
+
+function clientRow(c, i) {
+  return `<div class="client"><span class="cn">${esc(c.name)}</span>${c.job ? `<span class="cj">${esc(c.job)}</span>` : ""}
+    <div class="z small" data-zone="client" data-ci="${i}">${(c.images || []).map(p => tile(p)).join("")}</div></div>`;
+}
+
+function refresh() {
+  for (const z of document.querySelectorAll(".z")) {
+    if (z.dataset.zone === "lib") continue;
+    [...z.children].forEach((t, i) => { const n = t.querySelector(".num"); if (n) n.textContent = i + 1; });
+    z.classList.toggle("empty", !z.children.length);
+  }
+  const he = document.querySelector('[data-zone="hero"]'), n = he.children.length, lay = document.getElementById("lay").value;
+  const eq = n > 1 && (lay === "gleich" || (lay === "auto" && n === 2));
+  he.className = "z hero n" + n + (eq ? " eq" : "") + (n ? "" : " empty");
+  he.style.gridTemplateColumns = n <= 1 ? "1fr" : eq ? `repeat(${n},1fr)` : `2fr repeat(${n - 1},1fr)`;
+}
+
+function mark() { dirty = true; const s = document.getElementById("st"); s.textContent = "Ungespeicherte Änderungen – zum Übernehmen auf „Veröffentlichen“ klicken"; s.classList.add("dirty"); document.getElementById("save").disabled = false; }
+window.addEventListener("beforeunload", e => { if (dirty) { e.preventDefault(); e.returnValue = ""; } });
+
+async function addFiles(files) {
+  for (const f of files) {
+    if (!f.type.startsWith("image/")) continue;
+    try {
+      const bmp = await createImageBitmap(f, {imageOrientation: "from-image"});
+      const port = bmp.height >= bmp.width, s = Math.min(1, port ? Math.min(1000 / bmp.width, 1500 / bmp.height) : 1400 / bmp.width);
+      const c = document.createElement("canvas"); c.width = Math.round(bmp.width * s); c.height = Math.round(bmp.height * s);
+      c.getContext("2d").drawImage(bmp, 0, 0, c.width, c.height);
+      const url = c.toDataURL("image/jpeg", 0.8);
+      const base = f.name.replace(/\.[^.]+$/, "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "bild";
+      const path = `img/${base}-${Date.now().toString(36)}.jpg`;
+      uploads.push({path, b64: url.split(",")[1]});
+      document.querySelector('[data-zone="lib"]').insertAdjacentHTML("afterbegin", tile(path, {src: url}));
+      mark();
+    } catch (e) { msg("„" + f.name + "“ konnte nicht gelesen werden."); }
+  }
+  msg("Hochgeladen in die Bildablage. Jetzt auf die Seite ziehen.");
+}
+
+function collect() {
+  const z = k => [...document.querySelector(`[data-zone="${k}"]`).children];
+  const N = JSON.parse(JSON.stringify(D));
+  N.hero = z("hero").map(t => t.dataset.p);
+  N.hero_layout = document.getElementById("lay").value;
+  N.gallery = z("gallery").map(t => ({image: t.dataset.p, wide: t.classList.contains("wide")}));
+  N.polas = z("polas").map(t => t.dataset.p);
+  N.sedcard = z("sedcard").map(t => ({image: t.dataset.p, themes: JSON.parse(t.dataset.themes || "[]")}));
+  const camp = z("campaign")[0]; N.campaign = {...(N.campaign || {}), image: camp ? camp.dataset.p : ""};
+  for (const el of document.querySelectorAll('[data-zone="client"]')) {
+    const c = N.clients[+el.dataset.ci], imgs = [...el.children].map(t => t.dataset.p);
+    if (imgs.length) c.images = imgs; else delete c.images;
+  }
+  return N;
+}
+
+async function save() {
+  const N = collect();
+  if (!N.hero.length) { msg("Oben muss mindestens ein Titelbild stehen."); return; }
+  const btn = document.getElementById("save"); btn.disabled = true;
+  try {
+    const used = new Set(JSON.stringify(N).match(/img\/[^"]+/g) || []);
+    for (const u of uploads.filter(u => used.has(u.path))) {
+      msg("Lade Bild hoch …", 0);
+      await gh(`/contents/${u.path}`, {method: "PUT", body: JSON.stringify({message: "Bild hochgeladen: " + u.path.slice(4), content: u.b64, branch: BRANCH})});
+      u.done = true;
+    }
+    uploads = uploads.filter(u => !u.done);
+    msg("Speichere …", 0);
+    const r = await gh(`/contents/${FILE}`, {method: "PUT", body: JSON.stringify({message: "Bilder im visuellen Editor angeordnet", content: b64enc(JSON.stringify(N, null, 2) + "\n"), sha, branch: BRANCH})});
+    sha = r.content.sha; D = N; dirty = false;
+    const s = document.getElementById("st"); s.textContent = "Veröffentlicht ✓ – in etwa einer Minute auf der Website"; s.classList.remove("dirty");
+    msg("Veröffentlicht ✓ In etwa einer Minute ist es auf der Website.");
+    if (uploads.length) msg("Gespeichert. Hochgeladene Bilder, die nirgends eingesetzt sind, wurden nicht gespeichert.");
+  } catch (e) {
+    btn.disabled = false;
+    if (e.status === 409 || e.status === 422) msg("Inzwischen wurde woanders etwas geändert (z. B. im Admin). Bitte Seite neu laden und nochmal anordnen.", 0);
+    else if (e.status === 401 || e.status === 403) msg("Die Anmeldung ist abgelaufen. Bitte im Admin neu anmelden und dann hier neu laden.", 0);
+    else msg("Speichern hat nicht geklappt: " + e.message, 0);
+  }
+}
+
+token = storedToken();
+if (token) load(); else showLogin();
+</script>
+</body>
+</html>

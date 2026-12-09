@@ -80,6 +80,7 @@ const Overview = createClass({
   }
 });
 CMS.registerPreviewTemplate("inhalte", Overview);
+try { CMS.registerAdditionalLink({id: "visuell", title: "Bilder anordnen (visuell)", data: "/admin/visuell.html", options: {icon: "page"}}); } catch (e) {}
 </script>
 </body>
 </html>

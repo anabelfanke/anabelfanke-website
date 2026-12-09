@@ -15,6 +15,7 @@ Antworten an Anabel bitte immer **auf Deutsch**.
   - Netlify Forms: Das Formular `anfrage` schickt Anfragen per E-Mail an Anabel.
   - Admin-Login über GitHub (Decap-Backend `github`, OAuth-Provider in Netlify). Netlify Identity wird nicht mehr genutzt.
   - Netlify Image CDN (`/.netlify/images?...`) wird nur auf netlify.app oder anabelfankemodel.com genutzt.
+- **Visueller Editor** unter `/admin/visuell.html`: Seite wie im Original, Bilder per Drag & Drop zwischen Bereichen verschieben, hochladen (automatisch verkleinert), veröffentlichen per GitHub-API mit dem Login aus dem Admin. Für Texte, Videos, Job-Titel und Themen bleibt `/admin`.
 - **Admin-Bereich** unter `/admin` (rechts eine eigene Übersicht aller Bereiche mit nummerierten Bildern, siehe `admin/index.html`) (Decap CMS, `admin/config.yml`): Anabel kann dort selbst Bilder hochladen und sortieren und Kunden, Jobs, Eckdaten und den Showreel-Link pflegen. Gespeichert wird direkt als Commit in dieses Repo.
 - Bilder liegen in `img/` und sind auf etwa 1000×1500 px verkleinert (Querformat 1400 px breit), JPEG-Qualität 80.
 - Außerhalb von Netlify fällt das Formular auf mailto:hello@anabelfanke.com zurück.
