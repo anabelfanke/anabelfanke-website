@@ -40,15 +40,38 @@ collections:
             fields:
               - {label: Bild, name: image, widget: image}
               - {label: Breit, name: wide, widget: boolean, default: false}
+          - label: Editorials (leer = Bereich ausgeblendet)
+            name: editorials
+            widget: list
+            required: false
+            summary: "{{fields.title}}"
+            hint: Jede Strecke hat einen Titel und eigene Bilder. Reihenfolge per Ziehen am ═ ändern.
+            fields:
+              - {label: Titel (z. B. Magazin oder Thema), name: title, widget: string, required: false}
+              - {label: "Credits (z. B. Foto: Dennis Rethers, optional)", name: credit, widget: string, required: false}
+              - label: Bilder
+                name: images
+                widget: list
+                field: {label: Bild, name: image, widget: image}
           - label: Polaroids (leer = Bereich ausgeblendet)
             name: polas
             widget: list
             required: false
             field: {label: Bild, name: image, widget: image}
-          - label: Showreel-Link (YouTube oder Vimeo)
+          - label: Showreel-Link (YouTube oder Vimeo, groß oben im Bereich „Werbefilm“)
             name: showreel
             widget: string
             required: false
+          - label: Weitere Werbefilme
+            name: films
+            widget: list
+            required: false
+            summary: "{{fields.title}}"
+            hint: Videos, die bei einem Kunden hinterlegt sind, erscheinen automatisch im Bereich „Werbefilm“. Hier kannst du zusätzliche Filme eintragen.
+            fields:
+              - {label: Titel (z. B. Kunde), name: title, widget: string, required: false}
+              - {label: "Info (z. B. TV-Spot 2026, optional)", name: info, widget: string, required: false}
+              - {label: YouTube- oder Vimeo-Link oder Einbettungscode, name: url, widget: string}
           - label: Eckdaten
             name: stats
             widget: list

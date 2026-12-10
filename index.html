@@ -76,6 +76,17 @@ footer{padding-block:28px;font-size:14px;display:flex;flex-wrap:wrap;justify-con
 .reel b{width:76px;height:76px;border-radius:50%;background:var(--bg);display:grid;place-items:center}
 .reel b::after{content:"";border-left:20px solid var(--ink);border-top:12px solid transparent;border-bottom:12px solid transparent;margin-left:5px}
 .reel span{position:absolute;left:14px;bottom:12px;font-size:13px;color:var(--mute)}
+.films{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 16px}
+.reel+.films{margin-top:28px}
+.films figure{margin:0}
+.films .fv{position:relative;aspect-ratio:16/9;background:linear-gradient(160deg,var(--stone),var(--stone2))}
+.films iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.films figcaption{margin-top:10px;font-size:15px}
+.films figcaption span{color:var(--mute)}
+.ed+.ed{margin-top:clamp(40px,5vw,64px)}
+.ed h3{font:400 clamp(26px,3vw,34px)/1.1 "Instrument Serif",Georgia,serif;margin:0 0 4px}
+.ed p{color:var(--mute);margin:0 0 16px}
+@media(max-width:760px){.films{grid-template-columns:minmax(0,1fr)}}
 .legal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,5vw,72px);font-size:15px}
 .legal h3{font:400 28px/1.1 "Instrument Serif",Georgia,serif;margin:0 0 12px}
 .legal p{margin:0 0 10px;color:var(--mute)}
@@ -162,7 +173,7 @@ details p{margin:10px 0 0;color:var(--mute);max-width:70ch}
 </head>
 <body>
 <nav><div class="wrap"><a class="logo" href="#top">Anabel Fanke</a>
-<div class="links"><a href="#portfolio">Portfolio</a><a href="#showreel">Showreel</a><a href="#kunden">Kunden</a><a href="#sedcard">Sedcard</a><a href="#ablauf">Ablauf</a><a href="#faq">FAQ</a><a href="#kontakt">Anfrage</a></div></div></nav>
+<div class="links"><a href="#portfolio">Portfolio</a><a href="#editorials">Editorials</a><a href="#showreel">Film</a><a href="#kunden">Kunden</a><a href="#sedcard">Sedcard</a><a href="#ablauf">Ablauf</a><a href="#faq">FAQ</a><a href="#kontakt">Anfrage</a></div></div></nav>
 
 <header id="top" class="wrap">
 <h1>Anabel Fanke</h1>
@@ -175,9 +186,15 @@ details p{margin:10px 0 0;color:var(--mute);max-width:70ch}
 <div class="grid" data-g="book"></div>
 </section>
 
+<section id="editorials" class="wrap" style="padding-top:0">
+<div class="head"><h2>Editorials</h2></div>
+<div id="eds"></div>
+</section>
+
 <section id="showreel" class="wrap" style="padding-top:0">
-<div class="head"><h2>Showreel</h2><p>Ausschnitte aus Kampagnen, Werbefilmen und Unternehmensfilmen.</p></div>
+<div class="head"><h2>Werbefilm</h2><p>Kampagnen, Werbefilme und Unternehmensfilme.</p></div>
 <div class="reel" role="img" aria-label="Platzhalter für das Showreel"><b></b><span>Showreel, etwa 60 bis 90 Sekunden</span></div>
+<div class="films" id="films"></div>
 </section>
 
 <section id="kunden" class="wrap" style="padding-top:0">
@@ -292,15 +309,22 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const all=[];
 const tile=(src,i,cls)=>{const n=all.push(src)-1;return `<button class="ph ${cls||""}" data-i="${n}" aria-label="Bild ${n+1} öffnen">${src?`<img src="${esc(pic(src))}" alt="Anabel Fanke, Bild ${n+1}" loading="lazy">`:`<span>Foto ${n+1}</span>`}</button>`};
 for(const el of document.querySelectorAll("[data-g]")){const k=el.dataset.g;if(!G[k].length){const sec=el.closest("section");if(sec)sec.hidden=true;continue}el.innerHTML=G[k].map((s,i)=>tile(s,i,(wide[k]||[]).includes(i)?"wide":"")).join("")}
+{const E=(D.editorials||[]).map(e=>({...e,images:(e.images||[]).map(x=>typeof x==="string"?x:x&&x.image).filter(Boolean)})).filter(e=>e.images.length);
+document.getElementById("eds").innerHTML=E.map(e=>`<div class="ed">${e.title?`<h3>${esc(e.title)}</h3>`:""}${e.credit?`<p>${esc(e.credit)}</p>`:""}<div class="grid">${e.images.map((s,k)=>tile(s,k)).join("")}</div></div>`).join("");
+if(!E.length){document.getElementById("editorials").style.display="none";const l=document.querySelector('.links a[href="#editorials"]');if(l)l.remove()}}
 document.getElementById("stats").innerHTML=stats.map(([k,v,f])=>`<div${f?' style="grid-column:1/-1"':""}><dt>${esc(k)}</dt><dd class="${v==="—"?"blank":""}">${esc(v)}</dd></div>`).join("");
 const jobs=(D.jobs||[]).map(j=>[j.client,j.job,j.year]);
 const cp=D.campaign||{};const tear=document.getElementById("tear");
 if(cp.image){tear.querySelector("img").src=pic(cp.image);tear.querySelector("figcaption").textContent=cp.caption||""}else tear.hidden=true;
 const vid=u=>{u=String(u);const s=u.match(/src=["']([^"']+)/);if(s)u=s[1];u=u.replace(/&amp;/g,"&");const yt=u.match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{6,})/),vm=u.match(/vimeo\.com\/(?:video\/)?(\d+)(?:\/([0-9a-f]{6,}))?(?:[^#]*?[?&]h=([0-9a-f]+))?/);return yt?"https://www.youtube-nocookie.com/embed/"+yt[1]:vm?"https://player.vimeo.com/video/"+vm[1]+((vm[2]||vm[3])?"?h="+(vm[2]||vm[3]):""):""};
 const sr=(D.showreel||"").trim();
-if(!sr){const s=document.getElementById("showreel"),l=document.querySelector('.links a[href="#showreel"]');if(s)s.style.display="none";if(l)l.remove()}
 if(sr){const src=vid(sr);if(src){const f=document.createElement("iframe");f.src=src;f.title="Showreel";f.allow="fullscreen; picture-in-picture";f.style.cssText="position:absolute;inset:0;width:100%;height:100%;border:0";const r=document.querySelector(".reel");r.innerHTML="";r.removeAttribute("role");r.append(f)}}
 const CL=(D.clients||[]).map(c=>({...c,images:(c.images||[]).map(x=>typeof x==="string"?x:x&&x.image).filter(Boolean),videos:(c.videos||[]).map(x=>typeof x==="string"?x:x&&x.url).filter(x=>x&&vid(x))}));
+{const seen=new Set(),F=[];const add=(u,t,s)=>{const src=vid(u);if(src&&!seen.has(src)){seen.add(src);F.push([src,t,s])}};
+(D.films||[]).forEach(f=>f&&add(f.url,f.title||"",f.info||""));CL.forEach(c=>c.videos.forEach(v=>add(v,c.name,c.job||"")));
+document.getElementById("films").innerHTML=F.map(([s,t,i])=>`<figure><div class="fv"><iframe src="${esc(s)}" title="${esc(t||"Film")}" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>${t||i?`<figcaption>${esc(t)}${i?` <span>· ${esc(i)}</span>`:""}</figcaption>`:""}</figure>`).join("");
+if(!sr)document.querySelector(".reel").remove();
+if(!sr&&!F.length){const s=document.getElementById("showreel"),l=document.querySelector('.links a[href="#showreel"]');if(s)s.style.display="none";if(l)l.remove()}}
 const has=c=>c&&(c.images.length||c.videos.length);
 const w1=s=>String(s).trim().split(/\s+/)[0].toLowerCase();
 const findCl=n=>CL.find(c=>has(c)&&w1(c.name)===w1(n));

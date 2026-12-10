@@ -56,6 +56,10 @@ h2{font:400 clamp(30px,4vw,44px)/1.05 "Instrument Serif",Georgia,serif;margin:56
 .sortable-ghost{opacity:.35}
 .sortable-chosen{outline:3px solid var(--acc);outline-offset:-3px}
 .client{border-top:1px solid var(--line);padding:12px 0}
+.edb{border-top:1px solid var(--line);padding:14px 0 18px}
+.edh{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+.edh input{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px;flex:1 1 220px}
+.edh .edt{font:400 22px/1.2 "Instrument Serif",Georgia,serif}
 .client .cn{font:400 24px/1.2 "Instrument Serif",Georgia,serif}
 .client .cj{color:var(--mute);margin-left:8px;font-size:14px}
 .client .small.empty::after{content:"Bilder vom Job hierher ziehen"}
@@ -81,6 +85,7 @@ const REPO = "anabelfanke/anabelfanke-website", BRANCH = "main", FILE = "content
 const app = document.getElementById("app");
 let token = "", D = null, sha = "", dirty = false, uploads = [];
 const DRAFT = "visuell-entwurf";
+let LIB = [], bound = false;
 
 const msg = (t, ms = 4000) => { const m = document.getElementById("msg"); m.textContent = t; m.classList.add("on"); clearTimeout(msg.t); if (ms) msg.t = setTimeout(() => m.classList.remove("on"), ms); };
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -131,6 +136,7 @@ async function load() {
       N.hero = (N.hero || []).filter(ok); N.polas = (N.polas || []).filter(ok);
       N.gallery = (N.gallery || []).filter(g => ok(g.image)); N.sedcard = (N.sedcard || []).filter(s => ok(s.image));
       for (const c of N.clients || []) if (c.images) c.images = c.images.filter(ok);
+      for (const e of N.editorials || []) e.images = (e.images || []).filter(ok);
       if (N.campaign && N.campaign.image && !ok(N.campaign.image)) N.campaign.image = "";
       if (confirm("Es gibt einen ungespeicherten Entwurf vom letzten Mal. Wiederherstellen?\n\nOK = Entwurf weiter bearbeiten, Abbrechen = verwerfen.")) {
         D = mergeLayout(D, N);  // nur die Bild-Anordnung aus dem Entwurf übernehmen, Texte bleiben aktuell
@@ -146,14 +152,15 @@ async function load() {
 }
 
 function tile(p, extra = {}) {
-  const src = extra.src || thumb(p);
-  return `<div class="t${extra.wide ? " wide" : ""}${extra.src ? " new" : ""}" data-p="${esc(p)}" data-themes="${esc(JSON.stringify(extra.themes || []))}">`
+  const up = uploads.find(u => u.path === p), src = extra.src || (up ? "data:image/jpeg;base64," + up.b64 : thumb(p));
+  return `<div class="t${extra.wide ? " wide" : ""}${extra.src || up ? " new" : ""}" data-p="${esc(p)}" data-themes="${esc(JSON.stringify(extra.themes || []))}">`
     + `<img src="${esc(src)}" alt="" loading="lazy" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='${esc(raw(p))}'}">`
     + `<span class="num"></span><span class="tools"><button type="button" class="w" data-act="wide" title="Doppelt so breit">breit</button><button type="button" data-act="del" title="Aus diesem Bereich entfernen">✕</button></span></div>`;
 }
 
 function render(lib) {
-  const clients = D.clients || [];
+  LIB = lib;
+  const clients = D.clients || [], eds = D.editorials || [];
   app.innerHTML = `
   <div class="bar">
     <b>Bilder anordnen</b>
@@ -172,6 +179,15 @@ function render(lib) {
     <h2>Portfolio</h2>
     <p class="hint">Mit „breit“ wird ein Bild doppelt so breit (gut für Querformate).</p>
     <div class="z grid z-gallery" data-zone="gallery">${(D.gallery || []).map(g => tile(g.image, {wide: g.wide})).join("")}</div>
+
+    <h2>Editorials</h2>
+    <p class="hint">Mehrere Strecken mit Titel und eigenen Bildern. Leer lassen, dann ist der Bereich auf der Website ausgeblendet.</p>
+    ${eds.map((e, i) => `<div class="edb" data-ei="${i}"><div class="edh">
+      <input class="edt" value="${esc(e.title || "")}" placeholder="Titel, z. B. Magazin oder Thema">
+      <input class="edc" value="${esc(e.credit || "")}" placeholder="Credits, z. B. Foto: … (optional)">
+      <button type="button" class="btn" data-ed="del">Löschen</button></div>
+      <div class="z grid" data-zone="ed">${(e.images || []).map(p => tile(p)).join("")}</div></div>`).join("")}
+    <p><button type="button" class="btn" data-ed="add">+ Neues Editorial</button></p>
 
     <h2>Polaroids</h2>
     <p class="hint">Leer lassen, dann ist der Bereich auf der Website ausgeblendet.</p>
@@ -194,7 +210,7 @@ function render(lib) {
     <h3>Bildablage</h3>
     <p>Alle Bilder. Zieh ein Bild auf die Seite, um es dort einzusetzen. Ein Bild kann an mehreren Stellen stehen.</p>
     <label class="drop" id="drop">+ Neue Bilder hochladen<br><small>werden automatisch verkleinert</small><input type="file" id="file" accept="image/*" multiple hidden></label>
-    <div class="z" data-zone="lib">${lib.map(p => tile(p)).join("")}</div>
+    <div class="z" data-zone="lib">${uploads.map(u => tile(u.path)).join("")}${lib.map(p => tile(p)).join("")}</div>
   </aside>
   </div>`;
 
@@ -210,12 +226,23 @@ function render(lib) {
       onAdd: e => { if (e.to.dataset.zone !== "gallery") e.item.classList.remove("wide"); }
     });
   }
+  if (!bound) { bound = true;
+  app.addEventListener("input", e => { if (e.target.matches(".edt,.edc")) mark(); });
   app.addEventListener("click", e => {
+    const ed = e.target.closest("button[data-ed]");
+    if (ed) {
+      D = collect(); D.editorials = D.editorials || [];
+      if (ed.dataset.ed === "add") D.editorials.push({title: "", credit: "", images: []});
+      else { const i = +ed.closest(".edb").dataset.ei; if (!confirm("Dieses Editorial löschen? Die Bilder bleiben in der Bildablage.")) return; D.editorials.splice(i, 1); }
+      const y = window.scrollY; render(LIB); window.scrollTo(0, y); mark();
+      if (ed.dataset.ed === "add") { const t = [...document.querySelectorAll(".edt")].pop(); t && t.focus(); }
+      return;
+    }
     const b = e.target.closest("button[data-act]"); if (!b) return;
     const t = b.closest(".t"); if (!t || t.closest('[data-zone="lib"]')) return;
     if (b.dataset.act === "del") t.remove(); else t.classList.toggle("wide");
     mark(); refresh();
-  });
+  }); }
   document.getElementById("save").onclick = save;
   const file = document.getElementById("file"), drop = document.getElementById("drop");
   file.onchange = () => addFiles(file.files);
@@ -273,6 +300,8 @@ function collect() {
   N.polas = z("polas").map(t => t.dataset.p);
   N.sedcard = z("sedcard").map(t => ({image: t.dataset.p, themes: JSON.parse(t.dataset.themes || "[]")}));
   const camp = z("campaign")[0]; N.campaign = {...(N.campaign || {}), image: camp ? camp.dataset.p : ""};
+  N.editorials = [...document.querySelectorAll(".edb")].map(b => ({title: b.querySelector(".edt").value.trim(), credit: b.querySelector(".edc").value.trim(), images: [...b.querySelector(".z").children].map(t => t.dataset.p)}));
+  if (!N.editorials.length) delete N.editorials;
   for (const el of document.querySelectorAll('[data-zone="client"]')) {
     const c = N.clients[+el.dataset.ci], imgs = [...el.children].map(t => t.dataset.p);
     if (imgs.length) c.images = imgs; else delete c.images;
@@ -282,7 +311,7 @@ function collect() {
 
 // Nimmt nur die Bild-Anordnung aus N und setzt sie auf den aktuellen Stand "keep" (Texte, Videos usw. bleiben aktuell).
 function mergeLayout(keep, N) {
-  return {...keep, hero: N.hero, hero_layout: N.hero_layout, gallery: N.gallery, polas: N.polas, sedcard: N.sedcard,
+  return {...keep, hero: N.hero, hero_layout: N.hero_layout, gallery: N.gallery, polas: N.polas, sedcard: N.sedcard, editorials: N.editorials,
     campaign: {...(keep.campaign || {}), image: (N.campaign || {}).image || ""},
     clients: (keep.clients || []).map(c => { const m = (N.clients || []).find(x => x.name === c.name); const r = {...c}; if (m && m.images && m.images.length) r.images = m.images; else delete r.images; return r; })};
 }
