@@ -100,7 +100,7 @@ collections:
                 widget: list
                 required: false
                 field: {label: Bild, name: image, widget: image}
-              - label: Videos vom Job (YouTube- oder Vimeo-Link, optional)
+              - label: Videos vom Job (YouTube- oder Vimeo-Link oder kompletter Einbettungscode, optional)
                 name: videos
                 widget: list
                 required: false

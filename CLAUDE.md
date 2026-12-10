@@ -53,7 +53,8 @@ Kampagnenbild: UBS × Locarno Film Festival.
 ## Kunden anklickbar
 - Jeder Kunde kann im Admin optional einen Job-Titel, Bilder und Videos (YouTube- oder Vimeo-Links) bekommen. Dann wird er auf der Seite anklickbar und öffnet ein Fenster mit dem Material.
 - In der Job-Tabelle 2026 wird ein Eintrag anklickbar, wenn das erste Wort zum Kunden passt (z. B. „Kübler Workwear“ → „Kübler“).
-- Videos nicht als Datei hochladen (zu groß für das Repo), sondern auf YouTube oder Vimeo (gern „nicht gelistet“) und den Link eintragen.
+- Videos nicht als Datei hochladen (zu groß für das Repo), sondern auf YouTube oder Vimeo (gern „nicht gelistet“) und den Link eintragen. Vimeo-Links mit Privat-Hash (`?h=…` oder `vimeo.com/ID/HASH`) und kompletter `<iframe>`-Einbettungscode funktionieren auch.
+- Schöffel hat ein Vimeo-Video (1180718664).
 
 ## Bilder
 - Titelbilder: 1 bis 4, Anabel entscheidet selbst (sie mag 2 lieber als 3). Aufteilung im Admin wählbar: automatisch, alle gleich groß oder erstes groß.
