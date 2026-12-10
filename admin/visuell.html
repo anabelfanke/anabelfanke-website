@@ -80,6 +80,7 @@ select{font:inherit;font-size:14px;padding:6px 8px;border:1px solid var(--line);
 const REPO = "anabelfanke/anabelfanke-website", BRANCH = "main", FILE = "content/site.json";
 const app = document.getElementById("app");
 let token = "", D = null, sha = "", dirty = false, uploads = [];
+const DRAFT = "visuell-entwurf";
 
 const msg = (t, ms = 4000) => { const m = document.getElementById("msg"); m.textContent = t; m.classList.add("on"); clearTimeout(msg.t); if (ms) msg.t = setTimeout(() => m.classList.remove("on"), ms); };
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -124,6 +125,22 @@ async function load() {
     sha = f.sha; D = JSON.parse(b64dec(f.content));
     let lib = [];
     try { lib = (await gh(`/contents/img?ref=${BRANCH}&t=${Date.now()}`)).filter(x => x.type === "file" && /\.(jpe?g|png|webp|gif)$/i.test(x.name)).map(x => x.path); } catch (e) {}
+    let draft = null; try { draft = JSON.parse(localStorage.getItem(DRAFT) || "null"); } catch (e) {}
+    if (draft && draft.N && JSON.stringify(draft.N) !== JSON.stringify(D)) {
+      const have = new Set(lib), N = draft.N, ok = p => have.has(p);
+      N.hero = (N.hero || []).filter(ok); N.polas = (N.polas || []).filter(ok);
+      N.gallery = (N.gallery || []).filter(g => ok(g.image)); N.sedcard = (N.sedcard || []).filter(s => ok(s.image));
+      for (const c of N.clients || []) if (c.images) c.images = c.images.filter(ok);
+      if (N.campaign && N.campaign.image && !ok(N.campaign.image)) N.campaign.image = "";
+      if (confirm("Es gibt einen ungespeicherten Entwurf vom letzten Mal. Wiederherstellen?\n\nOK = Entwurf weiter bearbeiten, Abbrechen = verwerfen.")) {
+        const keep = D;  // nur die Bild-Anordnung aus dem Entwurf übernehmen, Texte bleiben aktuell
+        D = {...keep, hero: N.hero, hero_layout: N.hero_layout, gallery: N.gallery, polas: N.polas, sedcard: N.sedcard,
+          campaign: {...(keep.campaign || {}), image: (N.campaign || {}).image || ""},
+          clients: (keep.clients || []).map(c => { const m = (N.clients || []).find(x => x.name === c.name); const r = {...c}; if (m && m.images && m.images.length) r.images = m.images; else delete r.images; return r; })};
+        render(lib); mark(); msg("Entwurf wiederhergestellt. Zum Übernehmen auf „Veröffentlichen“ klicken.", 6000); return;
+      }
+      localStorage.removeItem(DRAFT);
+    }
     render(lib);
   } catch (e) {
     if (e.status === 401 || e.status === 403 || e.status === 404) { localStorage.removeItem("decap-cms-user"); token = ""; showLogin("Die Anmeldung ist abgelaufen. Bitte neu anmelden."); }
@@ -228,7 +245,7 @@ function refresh() {
   he.style.gridTemplateColumns = n <= 1 ? "1fr" : eq ? `repeat(${n},1fr)` : `2fr repeat(${n - 1},1fr)`;
 }
 
-function mark() { dirty = true; const s = document.getElementById("st"); s.textContent = "Ungespeicherte Änderungen – zum Übernehmen auf „Veröffentlichen“ klicken"; s.classList.add("dirty"); document.getElementById("save").disabled = false; }
+function mark() { setTimeout(() => { try { localStorage.setItem(DRAFT, JSON.stringify({base: sha, N: collect()})); } catch (e) {} }, 0); dirty = true; const s = document.getElementById("st"); s.textContent = "Ungespeicherte Änderungen – zum Übernehmen auf „Veröffentlichen“ klicken"; s.classList.add("dirty"); document.getElementById("save").disabled = false; }
 window.addEventListener("beforeunload", e => { if (dirty) { e.preventDefault(); e.returnValue = ""; } });
 
 async function addFiles(files) {
@@ -266,29 +283,46 @@ function collect() {
   return N;
 }
 
+// Speichert alles in EINEM Commit (Bilder + Inhalte), damit nichts halb gespeichert wird.
+async function commitAll(N, files) {
+  const ref = await gh(`/git/ref/heads/${BRANCH}?t=${Date.now()}`), head = ref.object.sha;
+  const cur = await gh(`/contents/${FILE}?ref=${head}&t=${Date.now()}`);
+  if (cur.sha !== sha) { const e = new Error("conflict"); e.status = 409; throw e; }
+  const base = await gh(`/git/commits/${head}`), tree = [];
+  let i = 0;
+  for (const f of files) {
+    msg(`Lade Bild ${++i} von ${files.length} hoch …`, 0);
+    const b = await gh(`/git/blobs`, {method: "POST", body: JSON.stringify({content: f.b64, encoding: "base64"})});
+    tree.push({path: f.path, mode: "100644", type: "blob", sha: b.sha});
+  }
+  msg("Speichere …", 0);
+  const jb = await gh(`/git/blobs`, {method: "POST", body: JSON.stringify({content: b64enc(JSON.stringify(N, null, 2) + "\n"), encoding: "base64"})});
+  tree.push({path: FILE, mode: "100644", type: "blob", sha: jb.sha});
+  const t = await gh(`/git/trees`, {method: "POST", body: JSON.stringify({base_tree: base.tree.sha, tree})});
+  const c = await gh(`/git/commits`, {method: "POST", body: JSON.stringify({message: files.length ? `Visueller Editor: ${files.length} Bild(er) hochgeladen und angeordnet` : "Visueller Editor: Bilder angeordnet", tree: t.sha, parents: [head]})});
+  await gh(`/git/refs/heads/${BRANCH}`, {method: "PATCH", body: JSON.stringify({sha: c.sha})});
+  return jb.sha;
+}
+
 async function save() {
   const N = collect();
   if (!N.hero.length) { msg("Oben muss mindestens ein Titelbild stehen."); return; }
   const btn = document.getElementById("save"); btn.disabled = true;
+  const used = new Set(JSON.stringify(N).match(/img\/[^"]+/g) || []);
+  const files = uploads.filter(u => used.has(u.path));
   try {
-    const used = new Set(JSON.stringify(N).match(/img\/[^"]+/g) || []);
-    for (const u of uploads.filter(u => used.has(u.path))) {
-      msg("Lade Bild hoch …", 0);
-      await gh(`/contents/${u.path}`, {method: "PUT", body: JSON.stringify({message: "Bild hochgeladen: " + u.path.slice(4), content: u.b64, branch: BRANCH})});
-      u.done = true;
-    }
-    uploads = uploads.filter(u => !u.done);
-    msg("Speichere …", 0);
-    const r = await gh(`/contents/${FILE}`, {method: "PUT", body: JSON.stringify({message: "Bilder im visuellen Editor angeordnet", content: b64enc(JSON.stringify(N, null, 2) + "\n"), sha, branch: BRANCH})});
-    sha = r.content.sha; D = N; dirty = false;
+    let newSha;
+    try { newSha = await commitAll(N, files); }
+    catch (e) { if (e.status === 422) newSha = await commitAll(N, files); else throw e; }  // einmal neu versuchen, falls gleichzeitig etwas anderes gespeichert wurde
+    sha = newSha; D = N; dirty = false; uploads = uploads.filter(u => !used.has(u.path));
+    localStorage.removeItem(DRAFT);
     const s = document.getElementById("st"); s.textContent = "Veröffentlicht ✓ – in etwa einer Minute auf der Website"; s.classList.remove("dirty");
-    msg("Veröffentlicht ✓ In etwa einer Minute ist es auf der Website.");
-    if (uploads.length) msg("Gespeichert. Hochgeladene Bilder, die nirgends eingesetzt sind, wurden nicht gespeichert.");
+    msg(uploads.length ? "Veröffentlicht ✓ Hochgeladene Bilder, die nirgends eingesetzt sind, wurden nicht gespeichert." : "Veröffentlicht ✓ In etwa einer Minute ist es auf der Website.", 8000);
   } catch (e) {
     btn.disabled = false;
-    if (e.status === 409 || e.status === 422) msg("Inzwischen wurde woanders etwas geändert (z. B. im Admin). Bitte Seite neu laden und nochmal anordnen.", 0);
-    else if (e.status === 401 || e.status === 403) msg("Die Anmeldung ist abgelaufen. Bitte im Admin neu anmelden und dann hier neu laden.", 0);
-    else msg("Speichern hat nicht geklappt: " + e.message, 0);
+    if (e.status === 409) msg("Inzwischen wurde im Admin etwas geändert. Dein Entwurf ist gesichert: Seite neu laden, dann „Entwurf wiederherstellen“ klicken.", 0);
+    else if (e.status === 401 || e.status === 403) msg("Die Anmeldung ist abgelaufen. Dein Entwurf ist gesichert. Bitte im Admin neu anmelden und diese Seite neu laden.", 0);
+    else msg("Speichern hat nicht geklappt (" + e.message + "). Dein Entwurf ist gesichert, bitte nochmal auf „Veröffentlichen“ klicken.", 0);
   }
 }
 
