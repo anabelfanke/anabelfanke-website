@@ -133,10 +133,7 @@ async function load() {
       for (const c of N.clients || []) if (c.images) c.images = c.images.filter(ok);
       if (N.campaign && N.campaign.image && !ok(N.campaign.image)) N.campaign.image = "";
       if (confirm("Es gibt einen ungespeicherten Entwurf vom letzten Mal. Wiederherstellen?\n\nOK = Entwurf weiter bearbeiten, Abbrechen = verwerfen.")) {
-        const keep = D;  // nur die Bild-Anordnung aus dem Entwurf übernehmen, Texte bleiben aktuell
-        D = {...keep, hero: N.hero, hero_layout: N.hero_layout, gallery: N.gallery, polas: N.polas, sedcard: N.sedcard,
-          campaign: {...(keep.campaign || {}), image: (N.campaign || {}).image || ""},
-          clients: (keep.clients || []).map(c => { const m = (N.clients || []).find(x => x.name === c.name); const r = {...c}; if (m && m.images && m.images.length) r.images = m.images; else delete r.images; return r; })};
+        D = mergeLayout(D, N);  // nur die Bild-Anordnung aus dem Entwurf übernehmen, Texte bleiben aktuell
         render(lib); mark(); msg("Entwurf wiederhergestellt. Zum Übernehmen auf „Veröffentlichen“ klicken.", 6000); return;
       }
       localStorage.removeItem(DRAFT);
@@ -283,11 +280,18 @@ function collect() {
   return N;
 }
 
+// Nimmt nur die Bild-Anordnung aus N und setzt sie auf den aktuellen Stand "keep" (Texte, Videos usw. bleiben aktuell).
+function mergeLayout(keep, N) {
+  return {...keep, hero: N.hero, hero_layout: N.hero_layout, gallery: N.gallery, polas: N.polas, sedcard: N.sedcard,
+    campaign: {...(keep.campaign || {}), image: (N.campaign || {}).image || ""},
+    clients: (keep.clients || []).map(c => { const m = (N.clients || []).find(x => x.name === c.name); const r = {...c}; if (m && m.images && m.images.length) r.images = m.images; else delete r.images; return r; })};
+}
+
 // Speichert alles in EINEM Commit (Bilder + Inhalte), damit nichts halb gespeichert wird.
 async function commitAll(N, files) {
   const ref = await gh(`/git/ref/heads/${BRANCH}?t=${Date.now()}`), head = ref.object.sha;
   const cur = await gh(`/contents/${FILE}?ref=${head}&t=${Date.now()}`);
-  if (cur.sha !== sha) { const e = new Error("conflict"); e.status = 409; throw e; }
+  if (cur.sha !== sha) N = mergeLayout(JSON.parse(b64dec(cur.content)), N);  // inzwischen im Admin geändert: Anordnung auf den neuen Stand übertragen
   const base = await gh(`/git/commits/${head}`), tree = [];
   let i = 0;
   for (const f of files) {
@@ -301,7 +305,7 @@ async function commitAll(N, files) {
   const t = await gh(`/git/trees`, {method: "POST", body: JSON.stringify({base_tree: base.tree.sha, tree})});
   const c = await gh(`/git/commits`, {method: "POST", body: JSON.stringify({message: files.length ? `Visueller Editor: ${files.length} Bild(er) hochgeladen und angeordnet` : "Visueller Editor: Bilder angeordnet", tree: t.sha, parents: [head]})});
   await gh(`/git/refs/heads/${BRANCH}`, {method: "PATCH", body: JSON.stringify({sha: c.sha})});
-  return jb.sha;
+  return {sha: jb.sha, N};
 }
 
 async function save() {
@@ -311,10 +315,10 @@ async function save() {
   const used = new Set(JSON.stringify(N).match(/img\/[^"]+/g) || []);
   const files = uploads.filter(u => used.has(u.path));
   try {
-    let newSha;
-    try { newSha = await commitAll(N, files); }
-    catch (e) { if (e.status === 422) newSha = await commitAll(N, files); else throw e; }  // einmal neu versuchen, falls gleichzeitig etwas anderes gespeichert wurde
-    sha = newSha; D = N; dirty = false; uploads = uploads.filter(u => !used.has(u.path));
+    let res;
+    try { res = await commitAll(N, files); }
+    catch (e) { if (e.status === 422 || e.status === 409) res = await commitAll(N, files); else throw e; }  // einmal neu versuchen, falls gleichzeitig etwas anderes gespeichert wurde
+    sha = res.sha; D = res.N; dirty = false; uploads = uploads.filter(u => !used.has(u.path));
     localStorage.removeItem(DRAFT);
     const s = document.getElementById("st"); s.textContent = "Veröffentlicht ✓ – in etwa einer Minute auf der Website"; s.classList.remove("dirty");
     msg(uploads.length ? "Veröffentlicht ✓ Hochgeladene Bilder, die nirgends eingesetzt sind, wurden nicht gespeichert." : "Veröffentlicht ✓ In etwa einer Minute ist es auf der Website.", 8000);
