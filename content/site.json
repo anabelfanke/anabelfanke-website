@@ -238,6 +238,10 @@
       ]
     },
     {
+      "image": "img/img-6530-mxi3qws9.jpg",
+      "themes": []
+    },
+    {
       "image": "img/sport-profile.jpg",
       "themes": [
         "sport"
@@ -249,6 +253,50 @@
         "sport",
         "commercial"
       ]
+    },
+    {
+      "image": "img/img-3243-mxi48y1m.jpg",
+      "themes": []
+    },
+    {
+      "image": "img/img-7738-mxi3lp6z.jpg",
+      "themes": []
+    },
+    {
+      "image": "img/img-7735-mxi3lp3s.jpg",
+      "themes": []
+    },
+    {
+      "image": "img/mercedes-benz-2.jpg",
+      "themes": []
+    },
+    {
+      "image": "img/img-7728-2-mxi3looz.jpg",
+      "themes": []
+    },
+    {
+      "image": "img/mercedes-benz-3.jpg",
+      "themes": []
+    },
+    {
+      "image": "img/img-3399-mxi4vtdk.jpg",
+      "themes": []
+    },
+    {
+      "image": "img/img-9843-mxi4w7q5.jpg",
+      "themes": []
+    },
+    {
+      "image": "img/img-8586-2-mxi4w7oh.jpg",
+      "themes": []
+    },
+    {
+      "image": "img/img-7734-mxi3lp0k.jpg",
+      "themes": []
+    },
+    {
+      "image": "img/schoeffel-2.jpg",
+      "themes": []
     }
   ],
   "campaign": {
@@ -282,8 +330,10 @@
       "name": "Schöffel",
       "size": "2",
       "images": [
+        "img/img-6530-mxi3qws9.jpg",
         "img/schoeffel-1.jpg",
-        "img/schoeffel-2.jpg"
+        "img/schoeffel-2.jpg",
+        "img/img-0022-mxi3qm2p.jpg"
       ],
       "videos": [
         "https://player.vimeo.com/video/1180718664?h=bd63411c9b"
