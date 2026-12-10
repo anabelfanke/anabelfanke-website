@@ -69,8 +69,8 @@ Kampagnenbild: UBS × Locarno Film Festival.
 ## Offene Punkte
 1. Netlify: Seite ist importiert (anabelfankemodel.netlify.app, noch privat). Offen: GitHub-OAuth-App anlegen und in Netlify als OAuth-Provider eintragen, Formular-Erkennung und Mail-Benachrichtigung einschalten, Seite öffentlich schalten.
 2. Domain anabelfankemodel.com kaufen und mit Netlify verbinden, danach in admin/config.yml site_url und display_url von anabelfankemodel.netlify.app auf anabelfankemodel.com umstellen.
-3. Impressum: Anschrift eingetragen (Alpenstraße 17A, 78224 Singen). Offen: ob es eine USt-IdNr. gibt (dann ergänzen); Telefon optional.
-4. Datenschutzerklärung (z. B. über einen Generator) einfügen.
+3. ~~Impressum~~ erledigt: Anschrift und USt-IdNr. DE451103891 eingetragen.
+4. Datenschutzerklärung eingebaut (aufklappbar unter Impressum). Basis war ein eRecht24-Text einer anderen Website, angepasst auf Netlify, Netlify Forms, YouTube (nocookie), Vimeo und lokal eingebundene Schriften. Anabel sollte sie mit eigenem eRecht24-Generator gegenprüfen. Schriften liegen in `fonts/` (kein Google Fonts mehr). Bei neuen Diensten (z. B. Analytics) Datenschutzerklärung anpassen.
 5. ~~Footer-Links~~ erledigt: Filmmakers und IMDb entfernt (Anabel ist dort nicht), Coaching verlinkt auf anabelfanke.com.
 6. Showreel-Link (Anabel schneidet es selbst). Solange das Feld leer ist, sind der Bereich und der Menüpunkt ausgeblendet; sie kann den Link später im Admin eintragen.
 7. Weitere Fotos und Polas, ggf. mit Fotografen-Credits (z. B. Dennis Rethers).
