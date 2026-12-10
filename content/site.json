@@ -1,9 +1,8 @@
 {
   "showreel": "",
   "hero": [
-    "img/studio-cream.jpg",
-    "img/scarf-portrait.jpg",
-    "img/lace-crouch.jpg"
+    "img/pink-laugh.jpg",
+    "img/20251130-anabelf-24773-4-mxi4lhg3.jpg"
   ],
   "gallery": [
     {
@@ -51,7 +50,16 @@
       "wide": false
     }
   ],
-  "polas": [],
+  "polas": [
+    "img/20251130-anabelf-24629-mxi3j32u.jpg",
+    "img/af-polaroids-007-mxi4gbxz.jpg",
+    "img/20251130-anabelf-24597-2-mxi3j2uc.jpg",
+    "img/20251130-anabelf-24598-mxi3j2wj.jpg",
+    "img/20251130-anabelf-24609-2-mxi3j2yu.jpg",
+    "img/20251130-anabelf-24623-2-mxi3j30u.jpg",
+    "img/af-polaroids-003-mxi4gbwl.jpg",
+    "img/20251130-anabelf-24654-mxi3j36s.jpg"
+  ],
   "stats": [
     {
       "label": "Größe",
@@ -316,7 +324,11 @@
     },
     {
       "name": "Waschbär",
-      "size": "1"
+      "size": "1",
+      "images": [
+        "img/img-3239-mxi48xv3.jpg",
+        "img/img-3243-mxi48y1m.jpg"
+      ]
     },
     {
       "name": "UBS",
@@ -332,7 +344,11 @@
     },
     {
       "name": "PP Berlin",
-      "size": "1"
+      "size": "1",
+      "images": [
+        "img/still-2026-06-29-170603-1-83-3-mxi3oml3.jpg",
+        "img/still-2026-06-29-170603-1-91-1-mxi3omlr.jpg"
+      ]
     },
     {
       "name": "Geberit",
@@ -389,7 +405,12 @@
     },
     {
       "name": "Baselland Transport",
-      "size": "1"
+      "size": "1",
+      "images": [
+        "img/img-7728-2-mxi3looz.jpg",
+        "img/img-7738-mxi3lp6z.jpg",
+        "img/img-7735-mxi3lp3s.jpg"
+      ]
     }
   ],
   "jobs": [
@@ -438,5 +459,6 @@
       "job": "Kampagne",
       "year": "2026"
     }
-  ]
+  ],
+  "hero_layout": "auto"
 }
