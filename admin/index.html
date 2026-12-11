@@ -45,7 +45,7 @@ const Overview = createClass({
     const tile = (p, n, extra, cls) => h("div", {className: "t" + (cls ? " " + cls : ""), key: n},
       p ? h("img", {src: src(p), alt: ""}) : null, h("i", null, n), extra ? h("em", null, extra) : null);
     const sec = (title, count, body) => [h("h2", {key: title}, title, count != null ? h("b", null, " · " + count) : null), body];
-    const hero = d.hero || [], gal = d.gallery || [], polas = d.polas || [], sed = d.sedcard || [];
+    const hero = d.hero || [], gal = d.gallery || [], polas = d.polas || [], sis = d.sisters || [], sed = d.sedcard || [];
     const clients = d.clients || [], jobs = d.jobs || [], stats = d.stats || [];
     return h("div", {className: "pv"},
       h("h1", null, "Übersicht der Website"),
@@ -56,6 +56,8 @@ const Overview = createClass({
           return h("div", {className: "hero", style: {gridTemplateColumns: cols}}, hero.map((p, i) => tile(p, i + 1, !eq && n > 1 && i === 0 ? "groß" : ""))); })()),
       sec("Portfolio", gal.length,
         h("div", {className: "grid"}, gal.map((g, i) => tile(g && g.image, i + 1, g && g.wide ? "breit" : "", g && g.wide ? "wide" : "")))),
+      sec("Mit Julia", sis.length,
+        sis.length ? h("div", {className: "grid"}, sis.map((p, i) => tile(p, i + 1))) : h("p", {className: "empty"}, "leer – Bereich ist auf der Seite ausgeblendet")),
       sec("Polaroids", polas.length,
         polas.length ? h("div", {className: "grid"}, polas.map((p, i) => tile(p, i + 1))) : h("p", {className: "empty"}, "leer – Bereich ist auf der Seite ausgeblendet")),
       sec("Sedcard-Bilder", sed.length,

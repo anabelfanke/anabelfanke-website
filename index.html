@@ -201,7 +201,7 @@ details p{margin:10px 0 0;color:var(--mute);max-width:70ch}
 </head>
 <body>
 <nav><div class="wrap"><a class="logo" href="#top">Anabel Fanke</a>
-<div class="links"><a href="#portfolio">Portfolio</a><a href="#about">Über mich</a><a href="#editorials">Editorials</a><a href="#kunden">Kunden</a><a href="#sedcard">Sedcard</a><a href="#showreel">Film</a><a href="#ablauf">Ablauf</a><a href="#faq">FAQ</a><a href="#kontakt">Anfrage</a></div><button class="lang" id="lang" type="button" aria-label="Sprache wechseln / switch language"><span data-l="de">DE</span> | <span data-l="en">EN</span></button></div></nav>
+<div class="links"><a href="#portfolio">Portfolio</a><a href="#about">Über mich</a><a href="#schwester">Mit Julia</a><a href="#editorials">Editorials</a><a href="#kunden">Kunden</a><a href="#sedcard">Sedcard</a><a href="#showreel">Film</a><a href="#ablauf">Ablauf</a><a href="#faq">FAQ</a><a href="#kontakt">Anfrage</a></div><button class="lang" id="lang" type="button" aria-label="Sprache wechseln / switch language"><span data-l="de">DE</span> | <span data-l="en">EN</span></button></div></nav>
 
 <header id="top" class="wrap">
 <h1>Anabel Fanke</h1>
@@ -217,6 +217,11 @@ details p{margin:10px 0 0;color:var(--mute);max-width:70ch}
 
 <section id="about" class="wrap" style="padding-top:0">
 <div class="about"><h2>Über mich</h2><div><div id="about-t"></div><p class="about-l"><a href="https://anabelfanke.com" target="_blank" rel="noopener">Yoga, Pilates &amp; Retreats: anabelfanke.com</a></p></div></div>
+</section>
+
+<section id="schwester" class="wrap" style="padding-top:0">
+<div class="head"><h2>Mit meiner Schwester Julia</h2><p>Buch mich auch zusammen mit meiner Schwester Julia, als Schwestern-Duo für Kampagnen, Commercials und Editorials.</p></div>
+<div class="grid" data-g="sisters"></div>
 </section>
 
 <section id="editorials" class="wrap" style="padding-top:0">
@@ -384,14 +389,14 @@ document.querySelectorAll("[placeholder],[aria-label],[title],[alt]").forEach(el
 document.getElementById("lang").onclick=()=>{const nl=LANG==="en"?"de":"en";try{localStorage.setItem("lang",nl)}catch(e){}const u=new URL(location.href);if(u.searchParams.has("lang")){u.searchParams.delete("lang");location.replace(u.pathname+u.search+u.hash)}else location.reload()};
 const start=D=>{
 const pic=src=>/netlify\.app$|anabelfankemodel\.com$/.test(location.hostname)&&/^img\//.test(src)?"/.netlify/images?url=/"+encodeURI(src)+"&w=1400":src;
-const G={hero:D.hero||[],book:(D.gallery||[]).map(g=>g.image),polas:D.polas||[]};
+const G={hero:D.hero||[],book:(D.gallery||[]).map(g=>g.image),polas:D.polas||[],sisters:D.sisters||[]};
 const wide={book:(D.gallery||[]).map((g,i)=>g.wide?i:-1).filter(i=>i>=0)};
 const stats=(D.stats||[]).map(x=>[x.label,x.value,x.full]);
 {const he=document.querySelector(".hero"),n=G.hero.length,lay=D.hero_layout||"auto",eq=n>1&&(lay==="gleich"||(lay==="auto"&&n===2));if(he&&n){he.classList.add("n"+Math.min(n,4));if(n===1)he.parentNode.classList.add("one");if(eq)he.classList.add("eq");he.style.setProperty("--cols",n===1?"minmax(0,1fr)":eq?`repeat(${n},minmax(0,1fr))`:`minmax(0,2fr) repeat(${n-1},minmax(0,1fr))`)}}
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const all=[];
 const tile=(src,i,cls)=>{const n=all.push(src)-1;return `<button class="ph ${cls||""}" data-i="${n}" aria-label="${T("Bild {n} öffnen",n+1)}">${src?`<img src="${esc(pic(src))}" alt="${T("Anabel Fanke, Bild {n}",n+1)}" loading="lazy">`:`<span>Foto ${n+1}</span>`}</button>`};
-for(const el of document.querySelectorAll("[data-g]")){const k=el.dataset.g;if(!G[k].length){const sec=el.closest("section");if(sec)sec.hidden=true;continue}el.innerHTML=G[k].map((s,i)=>tile(s,i,(wide[k]||[]).includes(i)?"wide":"")).join("")}
+for(const el of document.querySelectorAll("[data-g]")){const k=el.dataset.g;if(!G[k].length){const sec=el.closest("section");if(sec){sec.hidden=true;const l=document.querySelector(`.links a[href="#${sec.id}"]`);if(l)l.remove()}continue}el.innerHTML=G[k].map((s,i)=>tile(s,i,(wide[k]||[]).includes(i)?"wide":"")).join("")}
 {const en=LANG==="en"&&String(D.about_en||"").trim();const a=String(en||D.about||"").trim(),s=document.getElementById("about");const ld=String((en&&D.about_lead_en)||D.about_lead||"").trim();if(a)document.getElementById("about-t").innerHTML=(ld?"<p class=\"lead\">"+esc(ld)+"</p>":"")+a.split(/\n\s*\n/).map(p=>"<p>"+esc(p.trim())+"</p>").join("");else{s.style.display="none";const l=document.querySelector('.links a[href="#about"]');if(l)l.remove()}}
 {const E=(D.editorials||[]).map(e=>({...e,images:(e.images||[]).map(x=>typeof x==="string"?x:x&&x.image).filter(Boolean)})).filter(e=>e.images.length);
 document.getElementById("eds").innerHTML=E.map(e=>`<div class="ed">${e.title?`<h3>${esc(e.title)}</h3>`:""}${e.credit?`<p>${esc(e.credit)}</p>`:""}<div class="grid">${e.images.map((s,k)=>tile(s,k)).join("")}</div></div>`).join("");
@@ -430,17 +435,17 @@ const href="mailto:hello@anabelfanke.com?subject="+encodeURIComponent("Booking-A
 if(/netlify\.app$|anabelfankemodel\.com$/.test(location.hostname)){fetch("/",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams(new FormData(form)).toString()}).then(r=>{if(!r.ok)throw 0;ok.textContent=T("Danke! Deine Anfrage ist angekommen, ich melde mich bald.");ok.classList.add("on");form.reset()}).catch(()=>{ok.textContent=T("Das hat leider nicht geklappt. Bitte schreib direkt an hello@anabelfanke.com.");ok.classList.add("on")});return}
 ok.innerHTML="";ok.append(T("Danke! Deine Anfrage ist vorbereitet. Falls sich dein Mailprogramm nicht öffnet, schreib bitte an hello@anabelfanke.com."));ok.classList.add("on");location.href=href});
 /* Sedcard-Builder: Bilder mit Themen. src leer = Platzhalter */
-const themes=[["mix","Mix"],["commercial","Commercial"],["fashion","Fashion"],["portrait","Portrait"],["sport","Sport & Yoga"]];
+const themes=[["mix","Mix"],["commercial","Commercial"],["fashion","Fashion"],["portrait","Portrait"],["sport","Sport & Yoga"],["schwestern","Mit Julia"]];
 const pics=(D.sedcard||[]).map((x,i)=>({src:pic(x.image),t:(x.themes||[]).join(" "),n:i+1}));
 let theme="mix",sel=[];
-const pool=()=>pics.filter(p=>theme==="mix"||p.t.includes(theme));
+const pool=()=>pics.filter(p=>theme==="mix"?p.t!=="schwestern":p.t.includes(theme));
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const sph=(p,i)=>`<div class="ph"${i!=null?` role="button" tabindex="0" data-s="${i}" aria-label="${T("Bild austauschen")}"`:""}>${p.src?`<img src="${esc(p.src)}" alt="Anabel Fanke">`:`<span>Sedcard-Foto ${p.n}</span>`}</div>`;
 const drawCard=()=>{document.getElementById("smain").innerHTML=sph(sel[0]);document.getElementById("sthumbs").innerHTML=sel.slice(1).map((p,i)=>sph(p,i+1)).join("")};
 const mix=()=>{const pl=shuffle(pool());sel=[0,1,2,3].map(i=>pl[i%pl.length]);drawCard()};
 const swap=i=>{const pl=pool().filter(p=>!sel.includes(p));if(!pl.length)return;sel[i]=pl[Math.floor(Math.random()*pl.length)];drawCard()};
 const chips=document.getElementById("chips");
-const drawChips=()=>{chips.innerHTML=themes.map(([k,l])=>`<button class="chip" type="button" data-t="${k}" aria-pressed="${k===theme}">${esc(T(l))}</button>`).join("")};
+const drawChips=()=>{chips.innerHTML=themes.filter(([k])=>k==="mix"||pics.some(p=>p.t.includes(k))).map(([k,l])=>`<button class="chip" type="button" data-t="${k}" aria-pressed="${k===theme}">${esc(T(l))}</button>`).join("")};
 chips.addEventListener("click",e=>{const b=e.target.closest("[data-t]");if(!b)return;theme=b.dataset.t;drawChips();mix()});
 document.getElementById("sthumbs").addEventListener("click",e=>{const t=e.target.closest("[data-s]");if(t)swap(+t.dataset.s)});
 document.getElementById("sthumbs").addEventListener("keydown",e=>{const t=e.target.closest("[data-s]");if(t&&(e.key==="Enter"||e.key===" ")){e.preventDefault();swap(+t.dataset.s)}});

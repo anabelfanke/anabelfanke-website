@@ -62,6 +62,11 @@ Kampagnenbild: UBS × Locarno Film Festival.
 - Bereich „Über mich“ direkt nach dem Portfolio (Menüpunkt „Über mich“), großer Einstiegssatz in `about_lead` („Dein Gesicht für deine Marke.“), Text in `about` in site.json, im Admin als Textfeld bearbeitbar (Absätze mit Leerzeile trennen, leer = ausgeblendet). Darunter Link „Yoga, Pilates & Retreats: anabelfanke.com“.
 - Inhalt nach Anabels Stichpunkten: warum sie gern vor der Kamera steht (neue Rollen, inspirierende Menschen, Kreativität, Vision des Kunden umsetzen und Gesicht des Prozesses sein); Professionalität, Natürlichkeit, Wandelbarkeit, Kunden buchen sie immer wieder; ausgebildete Physiotherapeutin; unterrichtet Yoga & Pilates; Retreats; kocht gern, Sport; reist gern; liebt die Natur, viel Zeit draußen (Satz zu Kindern und Tieren bewusst weggelassen, sie macht alles gern).
 
+## Mit meiner Schwester Julia
+- Bereich „Mit meiner Schwester Julia“ (Menü „Mit Julia“, `#schwester`) nach „Über mich“: gemeinsame Bilder in `sisters` in site.json (`img/julia-01…06.jpg`, aus girls_0xx.jpg), Text: als Schwestern-Duo buchbar. Leer = ausgeblendet. Im visuellen Editor und im Admin pflegbar.
+- Sedcard-Thema „Mit Julia“ (`schwestern`): die Julia-Bilder stehen in der Sedcard nur mit diesem Thema; Bilder, die nur dieses Thema haben, kommen nicht in den „Mix“. Themen-Chips ohne Bilder werden ausgeblendet.
+- Sedcard-Themen kann Anabel im visuellen Editor direkt unter jedem Sedcard-Bild antippen (oder im Admin unter Sedcard-Bilder → Themen).
+
 ## Editorials & Werbefilm
 - **Editorials:** eigener Bereich und Menüpunkt, mehrere Strecken mit Titel, Credits und Bildern (`editorials` in site.json). Anlegen und sortieren im visuellen Editor oder im Admin. Leer = ausgeblendet.
 - **Werbefilm** (Menü „Film“, Bereich `#showreel`) steht weiter unten, nach der Sedcard (Anabels Wunsch, übersichtlicher). Oben optional das Showreel, darunter die ersten 2 Filme, der Rest hinter dem Knopf „Alle N Filme ansehen“ (lädt erst beim Aufklappen). Automatisch drin sind alle Videos, die bei Kunden hinterlegt sind (Titel = Kunde + Job), dazu `films` (Titel, Info, Link) aus dem Admin. Ohne Showreel und Filme ausgeblendet.

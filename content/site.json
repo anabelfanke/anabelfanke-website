@@ -340,6 +340,42 @@
     {
       "image": "img/img-1463-mxj9qtiu.jpg",
       "themes": []
+    },
+    {
+      "image": "img/julia-01.jpg",
+      "themes": [
+        "schwestern"
+      ]
+    },
+    {
+      "image": "img/julia-02.jpg",
+      "themes": [
+        "schwestern"
+      ]
+    },
+    {
+      "image": "img/julia-03.jpg",
+      "themes": [
+        "schwestern"
+      ]
+    },
+    {
+      "image": "img/julia-04.jpg",
+      "themes": [
+        "schwestern"
+      ]
+    },
+    {
+      "image": "img/julia-05.jpg",
+      "themes": [
+        "schwestern"
+      ]
+    },
+    {
+      "image": "img/julia-06.jpg",
+      "themes": [
+        "schwestern"
+      ]
     }
   ],
   "campaign": {
@@ -532,5 +568,13 @@
   "about": "Ich liebe es, vor der Kamera zu stehen, ob für Foto oder Film. Ich schlüpfe immer wieder in neue Rollen, lerne inspirierende Menschen kennen und kann meine Kreativität ausleben. Am meisten begeistert mich, die Vision meiner Kunden Wirklichkeit werden zu lassen und das Gesicht dieses Prozesses zu sein.\n\nDabei überzeuge ich durch Professionalität, Natürlichkeit und Wandelbarkeit. Deshalb buchen mich Kunden gerne immer wieder.\n\nAls ausgebildete Physiotherapeutin kenne ich meinen Körper gut. Ich unterrichte Yoga und Pilates und leite Retreats. Ich liebe die Natur und verbringe so viel Zeit wie möglich draußen. Außerdem reise ich gern, mache viel Sport und koche leidenschaftlich gern.",
   "about_lead": "Dein Gesicht für deine Marke.",
   "about_lead_en": "Your face for your brand.",
-  "about_en": "I love being in front of the camera, whether for photo or film. I get to slip into new roles again and again, meet inspiring people and be creative. What excites me most is turning my clients' vision into reality and being the face of that process.\n\nI bring professionalism, naturalness and versatility to every job, which is why clients like to book me again and again.\n\nAs a trained physiotherapist, I know my body well. I teach yoga and Pilates and run retreats. I love nature and spend as much time outdoors as I can. I also love to travel, do lots of sport and am a passionate cook."
+  "about_en": "I love being in front of the camera, whether for photo or film. I get to slip into new roles again and again, meet inspiring people and be creative. What excites me most is turning my clients' vision into reality and being the face of that process.\n\nI bring professionalism, naturalness and versatility to every job, which is why clients like to book me again and again.\n\nAs a trained physiotherapist, I know my body well. I teach yoga and Pilates and run retreats. I love nature and spend as much time outdoors as I can. I also love to travel, do lots of sport and am a passionate cook.",
+  "sisters": [
+    "img/julia-01.jpg",
+    "img/julia-02.jpg",
+    "img/julia-03.jpg",
+    "img/julia-04.jpg",
+    "img/julia-05.jpg",
+    "img/julia-06.jpg"
+  ]
 }

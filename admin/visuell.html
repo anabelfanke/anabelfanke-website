@@ -31,7 +31,10 @@ body{margin:0;font:15px/1.5 "Inter Tight",system-ui,sans-serif;color:var(--ink);
 .lib p{margin:0 0 12px;color:var(--mute);font-size:13px}
 .lib .z{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;min-height:80px}
 .lib .t{aspect-ratio:3/4}
-.lib .t .tools,.lib .t .num{display:none}
+.lib .t .tools,.lib .t .thm{position:absolute;left:4px;right:4px;bottom:4px;display:flex;flex-wrap:wrap;gap:3px}
+.t .thm button{font:600 10px/1 "Inter Tight",sans-serif;border:0;background:rgba(255,255,255,.92);color:var(--ink);padding:4px 6px;border-radius:8px;cursor:pointer}
+.t .thm button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.t .num{display:none}
 .name{font:400 clamp(56px,9vw,120px)/.9 "Instrument Serif",Georgia,serif;letter-spacing:-.02em;margin:10px 0 24px}
 h2{font:400 clamp(30px,4vw,44px)/1.05 "Instrument Serif",Georgia,serif;margin:56px 0 6px}
 .hint{color:var(--mute);font-size:14px;margin:0 0 14px}
@@ -137,7 +140,7 @@ async function load() {
     let draft = null; try { draft = JSON.parse(localStorage.getItem(DRAFT) || "null"); } catch (e) {}
     if (draft && draft.N && JSON.stringify(draft.N) !== JSON.stringify(D)) {
       const have = new Set(lib), N = draft.N, ok = p => have.has(p);
-      N.hero = (N.hero || []).filter(ok); N.polas = (N.polas || []).filter(ok);
+      N.hero = (N.hero || []).filter(ok); N.polas = (N.polas || []).filter(ok); N.sisters = (N.sisters || []).filter(ok);
       N.gallery = (N.gallery || []).filter(g => ok(g.image)); N.sedcard = (N.sedcard || []).filter(s => ok(s.image));
       for (const c of N.clients || []) if (c.images) c.images = c.images.filter(ok);
       for (const e of N.editorials || []) e.images = (e.images || []).filter(ok);
@@ -184,6 +187,10 @@ function render(lib) {
     <p class="hint">Mit „breit“ wird ein Bild doppelt so breit (gut für Querformate).</p>
     <div class="z grid z-gallery" data-zone="gallery">${(D.gallery || []).map(g => tile(g.image, {wide: g.wide})).join("")}</div>
 
+    <h2>Mit meiner Schwester Julia</h2>
+    <p class="hint">Eure gemeinsamen Bilder. Leer lassen, dann ist der Bereich auf der Website ausgeblendet.</p>
+    <div class="z grid" data-zone="sisters">${(D.sisters || []).map(p => tile(p)).join("")}</div>
+
     <h2>Editorials</h2>
     <p class="hint">Mehrere Strecken mit Titel und eigenen Bildern. Leer lassen, dann ist der Bereich auf der Website ausgeblendet.</p>
     ${eds.map((e, i) => `<div class="edb" data-ei="${i}"><div class="edh">
@@ -207,7 +214,7 @@ function render(lib) {
     </details>
 
     <h2>Sedcard</h2>
-    <p class="hint">Bilder für den Sedcard-Builder. Themen (Commercial, Fashion …) stellst du im Admin ein.</p>
+    <p class="hint">Bilder für den Sedcard-Builder. Unter jedem Bild kannst du die Themen antippen (schwarz = ausgewählt). Danach erscheint das Bild beim passenden Thema auf der Website. Bilder nur mit „Mit Julia“ kommen nicht in den Mix.</p>
     <div class="z grid" data-zone="sedcard">${(D.sedcard || []).map(s => tile(s.image, {themes: s.themes})).join("")}</div>
   </main>
   <aside class="lib">
@@ -242,6 +249,8 @@ function render(lib) {
       if (ed.dataset.ed === "add") { const t = [...document.querySelectorAll(".edt")].pop(); t && t.focus(); }
       return;
     }
+    const tb = e.target.closest("button[data-th]");
+    if (tb) { const t = tb.closest(".t"), s = new Set(JSON.parse(t.dataset.themes || "[]")), k = tb.dataset.th; s.has(k) ? s.delete(k) : s.add(k); t.dataset.themes = JSON.stringify(THEMES.map(x => x[0]).filter(x => s.has(x))); mark(); refresh(); return; }
     const b = e.target.closest("button[data-act]"); if (!b) return;
     const t = b.closest(".t"); if (!t || t.closest('[data-zone="lib"]')) return;
     if (b.dataset.act === "del") t.remove(); else t.classList.toggle("wide");
@@ -261,12 +270,19 @@ function clientRow(c, i) {
     <div class="z small" data-zone="client" data-ci="${i}">${(c.images || []).map(p => tile(p)).join("")}</div></div>`;
 }
 
+const THEMES = [["commercial", "Commercial"], ["fashion", "Fashion"], ["portrait", "Portrait"], ["sport", "Sport & Yoga"], ["schwestern", "Mit Julia"]];
 function refresh() {
   for (const z of document.querySelectorAll(".z")) {
     if (z.dataset.zone === "lib") continue;
     [...z.children].forEach((t, i) => { const n = t.querySelector(".num"); if (n) n.textContent = i + 1; });
     z.classList.toggle("empty", !z.children.length);
   }
+  for (const t of document.querySelectorAll('[data-zone="sedcard"] .t')) {
+    let th = t.querySelector(".thm"); if (!th) { th = document.createElement("span"); th.className = "thm"; t.append(th); }
+    const sel = JSON.parse(t.dataset.themes || "[]");
+    th.innerHTML = THEMES.map(([k, l]) => `<button type="button" data-th="${k}" aria-pressed="${sel.includes(k)}">${l}</button>`).join("");
+  }
+  for (const th of document.querySelectorAll(':not([data-zone="sedcard"]) > .t .thm')) th.remove();
   const he = document.querySelector('[data-zone="hero"]'), n = he.children.length, lay = document.getElementById("lay").value;
   const eq = n > 1 && (lay === "gleich" || (lay === "auto" && n === 2));
   he.className = "z hero n" + n + (eq ? " eq" : "") + (n ? "" : " empty");
@@ -302,6 +318,7 @@ function collect() {
   N.hero_layout = document.getElementById("lay").value;
   N.gallery = z("gallery").map(t => ({image: t.dataset.p, wide: t.classList.contains("wide")}));
   N.polas = z("polas").map(t => t.dataset.p);
+  N.sisters = z("sisters").map(t => t.dataset.p);
   N.sedcard = z("sedcard").map(t => ({image: t.dataset.p, themes: JSON.parse(t.dataset.themes || "[]")}));
   const camp = z("campaign")[0]; N.campaign = {...(N.campaign || {}), image: camp ? camp.dataset.p : ""};
   N.editorials = [...document.querySelectorAll(".edb")].map(b => ({title: b.querySelector(".edt").value.trim(), credit: b.querySelector(".edc").value.trim(), images: [...b.querySelector(".z").children].map(t => t.dataset.p)}));
@@ -315,7 +332,7 @@ function collect() {
 
 // Nimmt nur die Bild-Anordnung aus N und setzt sie auf den aktuellen Stand "keep" (Texte, Videos usw. bleiben aktuell).
 function mergeLayout(keep, N) {
-  return {...keep, hero: N.hero, hero_layout: N.hero_layout, gallery: N.gallery, polas: N.polas, sedcard: N.sedcard, editorials: N.editorials,
+  return {...keep, hero: N.hero, hero_layout: N.hero_layout, gallery: N.gallery, polas: N.polas, sisters: N.sisters, sedcard: N.sedcard, editorials: N.editorials,
     campaign: {...(keep.campaign || {}), image: (N.campaign || {}).image || ""},
     clients: (keep.clients || []).map(c => { const m = (N.clients || []).find(x => x.name === c.name); const r = {...c}; if (m && m.images && m.images.length) r.images = m.images; else delete r.images; return r; })};
 }
