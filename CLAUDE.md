@@ -34,7 +34,7 @@ Antworten an Anabel bitte immer **auf Deutsch**.
 - Führerschein: Klasse B
 - Wohnmöglichkeiten: Köln, Berlin, Stuttgart, München, Augsburg
 - Special Skills: Yoga, Fußball, Pilates
-- Base: Deutschland, Schweiz, Portugal & Kolumbien, worldwide available
+- Base: Deutschland & Portugal, weltweit buchbar (Schweiz und Kolumbien bewusst weggelassen, war zu viel)
 - Instagram: @anabelfanke
 
 ## Kunden – Regeln
