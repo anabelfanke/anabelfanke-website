@@ -345,6 +345,10 @@
         "img/female-company-1.jpg",
         "img/female-company-2.jpg",
         "img/female-company-3.jpg"
+      ],
+      "job": "Werbespot",
+      "videos": [
+        "https://player.vimeo.com/video/1254609981"
       ]
     },
     {
@@ -380,7 +384,8 @@
       "size": "3",
       "job": "Werbefilm Zamo Laser-Entfernungsmesser",
       "videos": [
-        "https://player.vimeo.com/video/1254605932"
+        "https://player.vimeo.com/video/1254605932",
+        "https://player.vimeo.com/video/1254609624"
       ]
     },
     {
