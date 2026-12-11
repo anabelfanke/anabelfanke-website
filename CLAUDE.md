@@ -59,8 +59,8 @@ Kampagnenbild: UBS × Locarno Film Festival.
 - Josef Seibel hat einen Werbespot (Vimeo 1254609981).
 
 ## Über mich
-- Bereich „Über mich“ direkt nach dem Portfolio (Menüpunkt „Über mich“), Text in `about` in site.json, im Admin als Textfeld bearbeitbar (Absätze mit Leerzeile trennen, leer = ausgeblendet). Darunter Link „Yoga, Pilates & Retreats: anabelfanke.com“.
-- Inhalt nach Anabels Stichpunkten: Professionalität, Natürlichkeit, Wandelbarkeit, Kunden buchen sie immer wieder; ausgebildete Physiotherapeutin; unterrichtet Yoga & Pilates; Retreats; kocht gern, Sport; reist gern; liebt die Natur, viel Zeit draußen (Satz zu Kindern und Tieren bewusst weggelassen, sie macht alles gern).
+- Bereich „Über mich“ direkt nach dem Portfolio (Menüpunkt „Über mich“), großer Einstiegssatz in `about_lead` („Dein Gesicht für deine Marke.“), Text in `about` in site.json, im Admin als Textfeld bearbeitbar (Absätze mit Leerzeile trennen, leer = ausgeblendet). Darunter Link „Yoga, Pilates & Retreats: anabelfanke.com“.
+- Inhalt nach Anabels Stichpunkten: warum sie gern vor der Kamera steht (neue Rollen, inspirierende Menschen, Kreativität, Vision des Kunden umsetzen und Gesicht des Prozesses sein); Professionalität, Natürlichkeit, Wandelbarkeit, Kunden buchen sie immer wieder; ausgebildete Physiotherapeutin; unterrichtet Yoga & Pilates; Retreats; kocht gern, Sport; reist gern; liebt die Natur, viel Zeit draußen (Satz zu Kindern und Tieren bewusst weggelassen, sie macht alles gern).
 
 ## Editorials & Werbefilm
 - **Editorials:** eigener Bereich und Menüpunkt, mehrere Strecken mit Titel, Credits und Bildern (`editorials` in site.json). Anlegen und sortieren im visuellen Editor oder im Admin. Leer = ausgeblendet.

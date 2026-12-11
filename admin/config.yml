@@ -58,6 +58,10 @@ collections:
             widget: list
             required: false
             field: {label: Bild, name: image, widget: image}
+          - label: Über mich – Einstiegssatz (groß)
+            name: about_lead
+            widget: string
+            required: false
           - label: Über mich (Absätze mit einer Leerzeile trennen; leer = Bereich ausgeblendet)
             name: about
             widget: text

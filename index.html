@@ -89,6 +89,7 @@ footer{padding-block:28px;font-size:14px;display:flex;flex-wrap:wrap;justify-con
 .about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:8px 48px;padding-top:8px;border-top:1px solid var(--line)}
 .about h2{margin-top:24px}
 .about #about-t p{margin:24px 0 0;font-size:18px;line-height:1.6;max-width:60ch}
+.about #about-t p.lead{font-family:"Instrument Serif",Georgia,serif;font-size:32px;line-height:1.2;margin-top:20px}
 .about-l{margin:20px 0 0;font-size:15px}.about-l a{color:inherit}
 .more{margin:28px 0 0;text-align:center}
 .btn-more{font:inherit;font-size:15px;background:none;border:1px solid var(--ink);color:var(--ink);padding:11px 22px;border-radius:999px;cursor:pointer}
@@ -377,7 +378,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const all=[];
 const tile=(src,i,cls)=>{const n=all.push(src)-1;return `<button class="ph ${cls||""}" data-i="${n}" aria-label="Bild ${n+1} öffnen">${src?`<img src="${esc(pic(src))}" alt="Anabel Fanke, Bild ${n+1}" loading="lazy">`:`<span>Foto ${n+1}</span>`}</button>`};
 for(const el of document.querySelectorAll("[data-g]")){const k=el.dataset.g;if(!G[k].length){const sec=el.closest("section");if(sec)sec.hidden=true;continue}el.innerHTML=G[k].map((s,i)=>tile(s,i,(wide[k]||[]).includes(i)?"wide":"")).join("")}
-{const a=String(D.about||"").trim(),s=document.getElementById("about");if(a)document.getElementById("about-t").innerHTML=a.split(/\n\s*\n/).map(p=>"<p>"+esc(p.trim())+"</p>").join("");else{s.style.display="none";const l=document.querySelector('.links a[href="#about"]');if(l)l.remove()}}
+{const a=String(D.about||"").trim(),s=document.getElementById("about");const ld=String(D.about_lead||"").trim();if(a)document.getElementById("about-t").innerHTML=(ld?"<p class=\"lead\">"+esc(ld)+"</p>":"")+a.split(/\n\s*\n/).map(p=>"<p>"+esc(p.trim())+"</p>").join("");else{s.style.display="none";const l=document.querySelector('.links a[href="#about"]');if(l)l.remove()}}
 {const E=(D.editorials||[]).map(e=>({...e,images:(e.images||[]).map(x=>typeof x==="string"?x:x&&x.image).filter(Boolean)})).filter(e=>e.images.length);
 document.getElementById("eds").innerHTML=E.map(e=>`<div class="ed">${e.title?`<h3>${esc(e.title)}</h3>`:""}${e.credit?`<p>${esc(e.credit)}</p>`:""}<div class="grid">${e.images.map((s,k)=>tile(s,k)).join("")}</div></div>`).join("");
 if(!E.length){document.getElementById("editorials").style.display="none";const l=document.querySelector('.links a[href="#editorials"]');if(l)l.remove()}}
