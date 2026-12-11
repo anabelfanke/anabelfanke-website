@@ -376,6 +376,42 @@
       "themes": [
         "schwestern"
       ]
+    },
+    {
+      "image": "img/julia-07.jpg",
+      "themes": [
+        "schwestern"
+      ]
+    },
+    {
+      "image": "img/julia-08.jpg",
+      "themes": [
+        "schwestern"
+      ]
+    },
+    {
+      "image": "img/julia-09.jpg",
+      "themes": [
+        "schwestern"
+      ]
+    },
+    {
+      "image": "img/julia-10.jpg",
+      "themes": [
+        "schwestern"
+      ]
+    },
+    {
+      "image": "img/julia-11.jpg",
+      "themes": [
+        "schwestern"
+      ]
+    },
+    {
+      "image": "img/julia-12.jpg",
+      "themes": [
+        "schwestern"
+      ]
     }
   ],
   "campaign": {
@@ -575,6 +611,12 @@
     "img/julia-03.jpg",
     "img/julia-04.jpg",
     "img/julia-05.jpg",
-    "img/julia-06.jpg"
+    "img/julia-06.jpg",
+    "img/julia-07.jpg",
+    "img/julia-08.jpg",
+    "img/julia-09.jpg",
+    "img/julia-10.jpg",
+    "img/julia-11.jpg",
+    "img/julia-12.jpg"
   ]
 }
