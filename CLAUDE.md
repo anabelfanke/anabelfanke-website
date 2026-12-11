@@ -62,7 +62,8 @@ Kampagnenbild: UBS × Locarno Film Festival.
 - Anabel macht auch Werbefilm und will dort mehr Videos zeigen; sie kümmert sich selbst um die Videos (Vimeo/YouTube).
 
 ## Bilder
-- Titelbilder: 1 bis 4, Anabel entscheidet selbst (sie mag 2 lieber als 3). Aufteilung im Admin wählbar: automatisch, alle gleich groß oder erstes groß.
+- Titelbilder: 1 bis 4, Anabel entscheidet selbst. Aktuell **1 Titelbild**: dann stehen Name, Begrüßung („Hallo, ich bin Anabel …“) und „Model & Schauspielerin“ links, das Bild rechts (Handy: untereinander). Bei 2–4 Bildern Aufteilung im Admin wählbar: automatisch, alle gleich groß oder erstes groß.
+- Seite ist immer hell/weiß (kein Dunkelmodus mehr, auch wenn das Handy im Dunkelmodus ist). Nur der Kontaktbereich unten ist bewusst dunkel.
 - Es sollen nur die besten Bilder verwendet werden, mit Abwechslung (Studio, Beach, Sport, Commercial, Beauty).
 - Weitere Bilder und Polas kommen noch.
 
