@@ -40,7 +40,7 @@ Antworten an Anabel bitte immer **auf Deutsch**.
 ## Kunden – Regeln
 - In die große Kundenliste kommen alle Kunden, für die sie je gearbeitet hat, in unterschiedlichen Größen.
 - **Porsche und Mercedes-Benz** dürfen beide in der großen Kundenliste stehen (Mercedes mit Bildern vom Winter-Shooting). In der **Job-Tabelle 2026** steht nur einer von beiden (aktuell **Porsche**).
-- **Bosch und Kärcher** dürfen beide in der großen Kundenliste stehen (beide nicht von 2026, Anabel sieht in den Jobs jeweils anders aus). Bosch hat den Werbefilm Zamo Laser-Entfernungsmesser (Vimeo 1254605932) und den Akku-Tacker-Spot TWEO (Vimeo 1254609624, Zuordnung zu Bosch noch von Anabel zu bestätigen). Kärcher hat einen Werbespot (Vimeo 1254605790).
+- **Bosch und Kärcher** dürfen beide in der großen Kundenliste stehen (beide nicht von 2026, Anabel sieht in den Jobs jeweils anders aus). Bosch hat den Werbefilm Zamo Laser-Entfernungsmesser (Vimeo 1254605932) und den Akku-Tacker-Spot TWEO (Vimeo 1254609624, Zuordnung zu Bosch noch von Anabel zu bestätigen). Kärcher hat einen Werbespot (Vimeo 1254605790). Bosch und Kärcher sollen in der Kundenliste und bei den Filmen **nicht nebeneinander** stehen (Bosch steht deshalb weiter hinten nach SSB Stuttgart).
 - Die Job-Tabelle „Aktuelle Jobs 2026“ ist **ausgeblendet** (Anabels Wunsch, `jobs` in site.json ist leer). Sobald dort im Admin wieder Jobs eingetragen werden, erscheint sie automatisch.
 - Geberit kam über Vida Models.
 
@@ -70,6 +70,7 @@ Kampagnenbild: UBS × Locarno Film Festival.
 ## Bilder
 - Titelbilder: 1 bis 4, Anabel entscheidet selbst. Aktuell **1 Titelbild**: dann stehen Name, Begrüßung (Handschrift) und „Model & Schauspielerin“ links, das Bild rechts (Handy: untereinander). Bei 2–4 Bildern Aufteilung im Admin wählbar: automatisch, alle gleich groß oder erstes groß.
 - Begrüßung im Kopfbereich ist Anabels **Handschrift** (aus ihren Fotos nachgefahren als Vektorgrafik, dunkel eingefärbt): `img/hallo-de.svg` „Hallo, ich bin Anabel :) Schön, dass Du hier bist!“. In der englischen Version wird die Begrüßung ausgeblendet (Anabels Wunsch, die englische Handschrift gefiel ihr nicht).
+- Portfolio-Raster füllt Lücken automatisch (`grid-auto-flow: dense`), damit z. B. am Handy neben einem breiten Bild kein Loch bleibt. Am besten geht die Bildanzahl in 2er- und 3er-Reihen auf (z. B. 12 oder 18 Hochformate).
 - Seite ist immer hell/weiß (kein Dunkelmodus mehr, auch wenn das Handy im Dunkelmodus ist). Nur der Kontaktbereich unten ist bewusst dunkel.
 - Es sollen nur die besten Bilder verwendet werden, mit Abwechslung (Studio, Beach, Sport, Commercial, Beauty).
 - Weitere Bilder und Polas kommen noch.

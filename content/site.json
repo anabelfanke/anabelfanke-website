@@ -400,15 +400,6 @@
       ]
     },
     {
-      "name": "Bosch",
-      "size": "3",
-      "job": "Werbefilme",
-      "videos": [
-        "https://player.vimeo.com/video/1254605932",
-        "https://player.vimeo.com/video/1254609624"
-      ]
-    },
-    {
       "name": "Josef Seibel",
       "size": "2",
       "job": "Werbespot",
@@ -488,6 +479,15 @@
     {
       "name": "SSB Stuttgart",
       "size": "2"
+    },
+    {
+      "name": "Bosch",
+      "size": "3",
+      "job": "Werbefilme",
+      "videos": [
+        "https://player.vimeo.com/video/1254605932",
+        "https://player.vimeo.com/video/1254609624"
+      ]
     },
     {
       "name": "Bacana Play",
