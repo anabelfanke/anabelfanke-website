@@ -58,9 +58,13 @@ Kampagnenbild: UBS × Locarno Film Festival.
 - VAYA Resorts hat den TV-Spot (Vimeo 1254607570).
 - Josef Seibel hat einen Werbespot (Vimeo 1254609981).
 
+## Über mich
+- Bereich „Über mich“ direkt nach dem Portfolio (Menüpunkt „Über mich“), Text in `about` in site.json, im Admin als Textfeld bearbeitbar (Absätze mit Leerzeile trennen, leer = ausgeblendet). Darunter Link „Yoga, Pilates & Retreats: anabelfanke.com“.
+- Inhalt nach Anabels Stichpunkten: Professionalität, Natürlichkeit, Wandelbarkeit, Kunden buchen sie immer wieder; ausgebildete Physiotherapeutin; unterrichtet Yoga & Pilates; Retreats; kocht gern, Sport.
+
 ## Editorials & Werbefilm
 - **Editorials:** eigener Bereich und Menüpunkt, mehrere Strecken mit Titel, Credits und Bildern (`editorials` in site.json). Anlegen und sortieren im visuellen Editor oder im Admin. Leer = ausgeblendet.
-- **Werbefilm** (Menü „Film“, Bereich `#showreel`): oben optional das Showreel, darunter alle Filme. Automatisch drin sind alle Videos, die bei Kunden hinterlegt sind (Titel = Kunde + Job), dazu `films` (Titel, Info, Link) aus dem Admin. Ohne Showreel und Filme ausgeblendet.
+- **Werbefilm** (Menü „Film“, Bereich `#showreel`) steht weiter unten, nach der Sedcard (Anabels Wunsch, übersichtlicher). Oben optional das Showreel, darunter die ersten 2 Filme, der Rest hinter dem Knopf „Alle N Filme ansehen“ (lädt erst beim Aufklappen). Automatisch drin sind alle Videos, die bei Kunden hinterlegt sind (Titel = Kunde + Job), dazu `films` (Titel, Info, Link) aus dem Admin. Ohne Showreel und Filme ausgeblendet.
 - Anabel macht auch Werbefilm und will dort mehr Videos zeigen; sie kümmert sich selbst um die Videos (Vimeo/YouTube).
 
 ## Bilder
