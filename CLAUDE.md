@@ -40,7 +40,7 @@ Antworten an Anabel bitte immer **auf Deutsch**.
 ## Kunden – Regeln
 - In die große Kundenliste kommen alle Kunden, für die sie je gearbeitet hat, in unterschiedlichen Größen.
 - **Porsche und Mercedes-Benz** dürfen beide in der großen Kundenliste stehen (Mercedes mit Bildern vom Winter-Shooting). In der **Job-Tabelle 2026** steht nur einer von beiden (aktuell **Porsche**).
-- **Bosch und Kärcher** dürfen beide in der großen Kundenliste stehen (beide nicht von 2026, Anabel sieht in den Jobs jeweils anders aus). Bosch hat den Werbefilm Zamo Laser-Entfernungsmesser (Vimeo 1254605932). Für Kärcher fehlt noch der richtige Video-Link.
+- **Bosch und Kärcher** dürfen beide in der großen Kundenliste stehen (beide nicht von 2026, Anabel sieht in den Jobs jeweils anders aus). Bosch hat den Werbefilm Zamo Laser-Entfernungsmesser (Vimeo 1254605932). Kärcher hat einen Werbespot (Vimeo 1254605790).
 - Die Job-Tabelle „Aktuelle Jobs 2026“ ist **ausgeblendet** (Anabels Wunsch, `jobs` in site.json ist leer). Sobald dort im Admin wieder Jobs eingetragen werden, erscheint sie automatisch.
 - Geberit kam über Vida Models.
 

@@ -369,7 +369,11 @@
     },
     {
       "name": "Kärcher",
-      "size": "3"
+      "size": "3",
+      "job": "Werbespot",
+      "videos": [
+        "https://player.vimeo.com/video/1254605790"
+      ]
     },
     {
       "name": "Bosch",
