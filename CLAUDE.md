@@ -56,7 +56,7 @@ Kampagnenbild: UBS × Locarno Film Festival.
 - Videos nicht als Datei hochladen (zu groß für das Repo), sondern auf YouTube oder Vimeo (gern „nicht gelistet“) und den Link eintragen. Vimeo-Links mit Privat-Hash (`?h=…` oder `vimeo.com/ID/HASH`) und kompletter `<iframe>`-Einbettungscode funktionieren auch.
 - Schöffel hat ein Vimeo-Video (1180718664).
 - VAYA Resorts hat den TV-Spot (Vimeo 1254607570).
-- The Female Company hat einen Werbespot (Vimeo 1254609981, Zuordnung noch von Anabel zu bestätigen).
+- Josef Seibel hat einen Werbespot (Vimeo 1254609981).
 
 ## Editorials & Werbefilm
 - **Editorials:** eigener Bereich und Menüpunkt, mehrere Strecken mit Titel, Credits und Bildern (`editorials` in site.json). Anlegen und sortieren im visuellen Editor oder im Admin. Leer = ausgeblendet.

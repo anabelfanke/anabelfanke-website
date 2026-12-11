@@ -345,10 +345,6 @@
         "img/female-company-1.jpg",
         "img/female-company-2.jpg",
         "img/female-company-3.jpg"
-      ],
-      "job": "Werbespot",
-      "videos": [
-        "https://player.vimeo.com/video/1254609981"
       ]
     },
     {
@@ -382,7 +378,7 @@
     {
       "name": "Bosch",
       "size": "3",
-      "job": "Werbefilm Zamo Laser-Entfernungsmesser",
+      "job": "Werbefilme",
       "videos": [
         "https://player.vimeo.com/video/1254605932",
         "https://player.vimeo.com/video/1254609624"
@@ -390,7 +386,11 @@
     },
     {
       "name": "Josef Seibel",
-      "size": "2"
+      "size": "2",
+      "job": "Werbespot",
+      "videos": [
+        "https://player.vimeo.com/video/1254609981"
+      ]
     },
     {
       "name": "Waschbär",
