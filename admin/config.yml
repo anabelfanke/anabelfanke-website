@@ -66,6 +66,14 @@ collections:
             name: about
             widget: text
             required: false
+          - label: About me – lead sentence (English)
+            name: about_lead_en
+            widget: string
+            required: false
+          - label: About me (English, Absätze mit Leerzeile trennen; leer = deutscher Text)
+            name: about_en
+            widget: text
+            required: false
           - label: Showreel-Link (YouTube oder Vimeo, groß oben im Bereich „Werbefilm“)
             name: showreel
             widget: string

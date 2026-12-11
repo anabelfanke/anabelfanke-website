@@ -81,5 +81,5 @@ Kampagnenbild: UBS × Locarno Film Festival.
 5. ~~Footer-Links~~ erledigt: Filmmakers und IMDb entfernt (Anabel ist dort nicht), Coaching verlinkt auf anabelfanke.com.
 6. Showreel-Link (Anabel schneidet es selbst). Solange das Feld leer ist, sind der Bereich und der Menüpunkt ausgeblendet; sie kann den Link später im Admin eintragen.
 7. Weitere Fotos und Polas, ggf. mit Fotografen-Credits (z. B. Dennis Rethers).
-8. Optional: Sprachumschalter DE/EN.
+8. ~~Sprachumschalter DE/EN~~ eingebaut: Knopf „DE | EN“ oben rechts. Sprache per `?lang=en`, gespeichert im Browser, sonst nach Browsersprache (nicht Deutsch → Englisch). Statische Texte und Daten-Texte (Eckdaten, Job-Titel) werden über `content/en.json` übersetzt (Schlüssel = deutscher Text genau wie auf der Seite). Über mich auf Englisch: `about_lead_en` und `about_en` in site.json (Admin). Neue deutsche Texte immer auch in en.json eintragen. Impressum und Datenschutz bleiben deutsch.
 9. Keine erfundenen Aussagen auf der Seite (z. B. keine Antwortzeit-Versprechen).
