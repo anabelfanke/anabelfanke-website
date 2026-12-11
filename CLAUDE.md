@@ -55,6 +55,7 @@ Kampagnenbild: UBS × Locarno Film Festival.
 - In der Job-Tabelle 2026 wird ein Eintrag anklickbar, wenn das erste Wort zum Kunden passt (z. B. „Kübler Workwear“ → „Kübler“).
 - Videos nicht als Datei hochladen (zu groß für das Repo), sondern auf YouTube oder Vimeo (gern „nicht gelistet“) und den Link eintragen. Vimeo-Links mit Privat-Hash (`?h=…` oder `vimeo.com/ID/HASH`) und kompletter `<iframe>`-Einbettungscode funktionieren auch.
 - Schöffel hat ein Vimeo-Video (1180718664).
+- VAYA Resorts hat den TV-Spot (Vimeo 1254607570).
 
 ## Editorials & Werbefilm
 - **Editorials:** eigener Bereich und Menüpunkt, mehrere Strecken mit Titel, Credits und Bildern (`editorials` in site.json). Anlegen und sortieren im visuellen Editor oder im Admin. Leer = ausgeblendet.

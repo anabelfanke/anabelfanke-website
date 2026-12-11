@@ -361,7 +361,11 @@
     },
     {
       "name": "VAYA Resorts",
-      "size": "1"
+      "size": "1",
+      "job": "TV-Spot",
+      "videos": [
+        "https://player.vimeo.com/video/1254607570"
+      ]
     },
     {
       "name": "Kärcher",
