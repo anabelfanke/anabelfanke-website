@@ -9,6 +9,10 @@
       "wide": false
     },
     {
+      "image": "img/img-7728-2-mxi3looz.jpg",
+      "wide": false
+    },
+    {
       "image": "img/20251130-anabelf-24773-4-mxi4lhg3.jpg",
       "wide": false
     },
@@ -18,10 +22,6 @@
     },
     {
       "image": "img/yoga-purple.jpg",
-      "wide": false
-    },
-    {
-      "image": "img/img-7728-2-mxi3looz.jpg",
       "wide": false
     },
     {
@@ -38,10 +38,6 @@
     },
     {
       "image": "img/pink-laugh.jpg",
-      "wide": false
-    },
-    {
-      "image": "img/066-matt-lena-photography-mxj8zjk3.jpg",
       "wide": false
     },
     {
@@ -62,10 +58,6 @@
     },
     {
       "image": "img/004-matt-lena-photography-mxj8yt0g.jpg",
-      "wide": false
-    },
-    {
-      "image": "img/072-matt-lena-photography-mxj8zjoy.jpg",
       "wide": false
     }
   ],
@@ -155,6 +147,10 @@
       "themes": [
         "portrait"
       ]
+    },
+    {
+      "image": "img/female-company-3.jpg",
+      "themes": []
     },
     {
       "image": "img/portrait-arm-bw.jpg",
@@ -315,6 +311,14 @@
     },
     {
       "image": "img/schoeffel-2.jpg",
+      "themes": []
+    },
+    {
+      "image": "img/still-2026-06-29-170603-1-83-3-mxi3oml3.jpg",
+      "themes": []
+    },
+    {
+      "image": "img/img-9843-mxi4w7q5.jpg",
       "themes": []
     }
   ],
