@@ -63,7 +63,7 @@ Kampagnenbild: UBS × Locarno Film Festival.
 - Inhalt nach Anabels Stichpunkten: warum sie gern vor der Kamera steht (neue Rollen, inspirierende Menschen, Kreativität, Vision des Kunden umsetzen und Gesicht des Prozesses sein); Professionalität, Natürlichkeit, Wandelbarkeit, Kunden buchen sie immer wieder; ausgebildete Physiotherapeutin; unterrichtet Yoga & Pilates; Retreats; kocht gern, Sport; reist gern; liebt die Natur, viel Zeit draußen (Satz zu Kindern und Tieren bewusst weggelassen, sie macht alles gern).
 
 ## Mit meiner Schwester Julia
-- Bereich „Mit meiner Schwester Julia“ (Menü „Mit Julia“, `#schwester`) nach „Über mich“: gemeinsame Bilder in `sisters` in site.json (`img/julia-01…06.jpg`, aus girls_0xx.jpg), Text: als Schwestern-Duo buchbar. Leer = ausgeblendet. Im visuellen Editor und im Admin pflegbar.
+- Bereich „Mit meiner Schwester Julia“ (Menü „Mit Julia“, `#schwester`) nach „Über mich“: gemeinsame Bilder in `sisters` in site.json: Anabel will **nur 6 Bilder** (aktuell julia-01, 02, 03, 04, 08, 07; insgesamt liegen julia-01…12 in `img/` zum Tauschen im visuellen Editor), Text: als Schwestern-Duo buchbar. Leer = ausgeblendet. Im visuellen Editor und im Admin pflegbar.
 - Sedcard-Thema „Mit Julia“ (`schwestern`): die Julia-Bilder stehen in der Sedcard nur mit diesem Thema; Bilder, die nur dieses Thema haben, kommen nicht in den „Mix“. Themen-Chips ohne Bilder werden ausgeblendet.
 - Sedcard-Themen kann Anabel im visuellen Editor direkt unter jedem Sedcard-Bild antippen (oder im Admin unter Sedcard-Bilder → Themen).
 
