@@ -69,7 +69,7 @@ Kampagnenbild: UBS × Locarno Film Festival.
 
 ## Bilder
 - Titelbilder: 1 bis 4, Anabel entscheidet selbst. Aktuell **1 Titelbild**: dann stehen Name, Begrüßung (Handschrift) und „Model & Schauspielerin“ links, das Bild rechts (Handy: untereinander). Bei 2–4 Bildern Aufteilung im Admin wählbar: automatisch, alle gleich groß oder erstes groß.
-- Begrüßung im Kopfbereich ist Anabels **Handschrift** (aus ihren Fotos nachgefahren als Vektorgrafik, dunkel eingefärbt): `img/hallo-de.svg` „Hallo, ich bin Anabel :) Schön, dass Du hier bist!“, auf Englisch `img/hallo-en.svg` „Hi it's Anabel :) Happy to have you here!“ (Umschalten über `data-en-src`).
+- Begrüßung im Kopfbereich ist Anabels **Handschrift** (aus ihren Fotos nachgefahren als Vektorgrafik, dunkel eingefärbt): `img/hallo-de.svg` „Hallo, ich bin Anabel :) Schön, dass Du hier bist!“. In der englischen Version wird die Begrüßung ausgeblendet (Anabels Wunsch, die englische Handschrift gefiel ihr nicht).
 - Seite ist immer hell/weiß (kein Dunkelmodus mehr, auch wenn das Handy im Dunkelmodus ist). Nur der Kontaktbereich unten ist bewusst dunkel.
 - Es sollen nur die besten Bilder verwendet werden, mit Abwechslung (Studio, Beach, Sport, Commercial, Beauty).
 - Weitere Bilder und Polas kommen noch.
