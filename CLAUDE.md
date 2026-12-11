@@ -40,7 +40,7 @@ Antworten an Anabel bitte immer **auf Deutsch**.
 ## Kunden – Regeln
 - In die große Kundenliste kommen alle Kunden, für die sie je gearbeitet hat, in unterschiedlichen Größen.
 - **Porsche und Mercedes-Benz** dürfen beide in der großen Kundenliste stehen (Mercedes mit Bildern vom Winter-Shooting). In der **Job-Tabelle 2026** steht nur einer von beiden (aktuell **Porsche**).
-- **Bosch und Kärcher** dürfen beide in der großen Kundenliste stehen (beide nicht von 2026, Anabel sieht in den Jobs jeweils anders aus). Bosch hat den Werbefilm Zamo Laser-Entfernungsmesser (Vimeo 1254605932) und den Akku-Tacker-Spot TWEO (Vimeo 1254609624, Zuordnung zu Bosch noch von Anabel zu bestätigen). Kärcher hat einen Werbespot (Vimeo 1254605790). Bosch und Kärcher sollen in der Kundenliste und bei den Filmen **nicht nebeneinander** stehen (Bosch steht deshalb weiter hinten nach SSB Stuttgart).
+- **Bosch und Kärcher** dürfen beide in der großen Kundenliste stehen (beide nicht von 2026, Anabel sieht in den Jobs jeweils anders aus). Bosch hat den Werbefilm Zamo Laser-Entfernungsmesser (YouTube eoEcesqLA-k) und den Akku-Tacker-Spot TWEO (YouTube HABd5PqjMiI). Kärcher hat einen Werbespot (YouTube dRa7pgjaNJc). Bosch und Kärcher sollen in der Kundenliste und bei den Filmen **nicht nebeneinander** stehen (Bosch steht deshalb weiter hinten nach SSB Stuttgart).
 - Die Job-Tabelle „Aktuelle Jobs 2026“ ist **ausgeblendet** (Anabels Wunsch, `jobs` in site.json ist leer). Sobald dort im Admin wieder Jobs eingetragen werden, erscheint sie automatisch.
 - Geberit kam über Vida Models.
 
@@ -54,9 +54,10 @@ Kampagnenbild: UBS × Locarno Film Festival.
 - Jeder Kunde kann im Admin optional einen Job-Titel, Bilder und Videos (YouTube- oder Vimeo-Links) bekommen. Dann wird er auf der Seite anklickbar und öffnet ein Fenster mit dem Material.
 - In der Job-Tabelle 2026 wird ein Eintrag anklickbar, wenn das erste Wort zum Kunden passt (z. B. „Kübler Workwear“ → „Kübler“).
 - Videos nicht als Datei hochladen (zu groß für das Repo), sondern auf YouTube oder Vimeo (gern „nicht gelistet“) und den Link eintragen. Vimeo-Links mit Privat-Hash (`?h=…` oder `vimeo.com/ID/HASH`) und kompletter `<iframe>`-Einbettungscode funktionieren auch.
-- Schöffel hat ein Vimeo-Video (1180718664).
-- VAYA Resorts hat den TV-Spot (Vimeo 1254607570).
-- Josef Seibel hat einen Werbespot (Vimeo 1254609981).
+- Vimeo-Einbettungen zeigten im Dezember 2026 bei Anabel überall „Es tut uns leid, wir haben ein kleines Problem“ (auch direkt im Player, trotz Öffentlich/Einbettbar). Deshalb liegen die Spots jetzt auf YouTube (nicht gelistet).
+- Schöffel hat ein YouTube-Short (qeDdIQteaMU).
+- VAYA Resorts hat den TV-Spot (YouTube AJLoZpH2mMc) und steht mit `film_top: true` (Admin: „Film ganz oben im Bereich Film zeigen“) als erster Film vor dem Aufklappen.
+- Josef Seibel hat einen Werbespot (Vimeo 1254609981, noch nicht auf YouTube, YouTube-Link fehlt noch).
 
 ## Über mich
 - Bereich „Über mich“ direkt nach dem Portfolio (Menüpunkt „Über mich“), großer Einstiegssatz in `about_lead` („Dein Gesicht für deine Marke.“), Text in `about` in site.json, im Admin als Textfeld bearbeitbar (Absätze mit Leerzeile trennen, leer = ausgeblendet). Darunter Link „Yoga, Pilates & Retreats: anabelfanke.com“.

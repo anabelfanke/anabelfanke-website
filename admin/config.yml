@@ -140,6 +140,7 @@ collections:
                   - {label: Mittel, value: "2"}
                   - {label: Klein, value: "1"}
               - {label: "Job (z. B. Kampagne VIZION, optional)", name: job, widget: string, required: false}
+              - {label: "Film ganz oben im Bereich Film zeigen", name: film_top, widget: boolean, required: false}
               - label: Bilder vom Job (optional – dann wird der Kunde anklickbar)
                 name: images
                 widget: list
