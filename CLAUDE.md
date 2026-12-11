@@ -67,7 +67,7 @@ Kampagnenbild: UBS × Locarno Film Festival.
 - Weitere Bilder und Polas kommen noch.
 
 ## Offene Punkte
-1. Netlify: Seite ist importiert (anabelfankemodel.netlify.app, noch privat). Offen: GitHub-OAuth-App anlegen und in Netlify als OAuth-Provider eintragen, Formular-Erkennung und Mail-Benachrichtigung einschalten, Seite öffentlich schalten.
+1. Netlify: Seite ist importiert (anabelfankemodel.netlify.app, noch privat). Offen: GitHub-OAuth-App anlegen und in Netlify als OAuth-Provider eintragen, Formular-Erkennung und Mail-Benachrichtigung einschalten, Seite öffentlich schalten. Netlify-Team ist auf einen bezahlten Plan hochgestuft (das Gratis-Guthaben war durch viele einzelne Veröffentlichungen aufgebraucht). Jeder Commit auf main ist eine Veröffentlichung und kostet Guthaben, deshalb Änderungen gebündelt in wenigen Commits veröffentlichen.
 2. Domain anabelfankemodel.com kaufen und mit Netlify verbinden, danach in admin/config.yml site_url und display_url von anabelfankemodel.netlify.app auf anabelfankemodel.com umstellen.
 3. ~~Impressum~~ erledigt: Anschrift und USt-IdNr. DE451103891 eingetragen.
 4. ~~Datenschutzerklärung~~ erledigt: Text aus Anabels eigenem eRecht24-Generator (aufklappbar unter Impressum). Ergänzt um Anfrageformular (Netlify Forms), Anfrage per E-Mail, SSL und lokale Schriften. Entfernt: Instagram-Plugin (nur Link), Analyse-Hinweis, Telefon-Platzhalter. Vimeo wird mit `dnt=1` eingebunden, YouTube über youtube-nocookie. Schriften liegen in `fonts/`. Bei neuen Diensten (z. B. Analytics, Instagram-Einbettung) Datenschutzerklärung anpassen.
