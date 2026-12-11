@@ -57,7 +57,7 @@ Kampagnenbild: UBS × Locarno Film Festival.
 - Vimeo-Einbettungen zeigten im Dezember 2026 bei Anabel überall „Es tut uns leid, wir haben ein kleines Problem“ (auch direkt im Player, trotz Öffentlich/Einbettbar). Deshalb liegen die Spots jetzt auf YouTube (nicht gelistet).
 - Schöffel hat ein YouTube-Short (qeDdIQteaMU).
 - VAYA Resorts hat den TV-Spot (YouTube AJLoZpH2mMc) und steht mit `film_top: true` (Admin: „Film ganz oben im Bereich Film zeigen“) als erster Film vor dem Aufklappen.
-- Josef Seibel hat einen Werbespot (Vimeo 1254609981, noch nicht auf YouTube, YouTube-Link fehlt noch).
+- Josef Seibel hat einen Werbespot (YouTube Ir6wtnjXxgw).
 
 ## Über mich
 - Bereich „Über mich“ direkt nach dem Portfolio (Menüpunkt „Über mich“), großer Einstiegssatz in `about_lead` („Dein Gesicht für deine Marke.“), Text in `about` in site.json, im Admin als Textfeld bearbeitbar (Absätze mit Leerzeile trennen, leer = ausgeblendet). Darunter Link „Yoga, Pilates & Retreats: anabelfanke.com“.
