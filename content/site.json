@@ -368,6 +368,14 @@
       "size": "3"
     },
     {
+      "name": "Bosch",
+      "size": "3",
+      "job": "Werbefilm Zamo Laser-Entfernungsmesser",
+      "videos": [
+        "https://player.vimeo.com/video/1254605932"
+      ]
+    },
+    {
       "name": "Josef Seibel",
       "size": "2"
     },
@@ -462,52 +470,6 @@
       ]
     }
   ],
-  "jobs": [
-    {
-      "client": "Porsche",
-      "job": "PAG Classic Certified",
-      "year": "2026"
-    },
-    {
-      "client": "Kübler Workwear",
-      "job": "Kampagne VIZION",
-      "year": "2026"
-    },
-    {
-      "client": "Kärcher",
-      "job": "Shooting",
-      "year": "2026"
-    },
-    {
-      "client": "Baselland Transport (BLT)",
-      "job": "Imagebilder",
-      "year": "2026"
-    },
-    {
-      "client": "moor&mehr Bio-Kurhotel",
-      "job": "Hotel-Shooting",
-      "year": "2026"
-    },
-    {
-      "client": "Ochsner Sport",
-      "job": "Online-Shootings",
-      "year": "2026"
-    },
-    {
-      "client": "Pfister Möbel",
-      "job": "Film",
-      "year": "2026"
-    },
-    {
-      "client": "PP Berlin",
-      "job": "Video und Foto für Taschen",
-      "year": "2026"
-    },
-    {
-      "client": "SSB Stuttgarter Straßenbahnen",
-      "job": "Kampagne",
-      "year": "2026"
-    }
-  ],
+  "jobs": [],
   "hero_layout": "auto"
 }

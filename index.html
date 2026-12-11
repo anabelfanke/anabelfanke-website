@@ -219,7 +219,7 @@ details p{margin:10px 0 0;color:var(--mute);max-width:70ch}
 <div class="clients">
 <div><h2>Kunden &amp; Kampagnen</h2><p style="color:var(--mute);margin:0 0 20px;max-width:40ch">Kampagnen, Filme und Shootings der letzten Jahre, in Deutschland, der Schweiz und Portugal.</p><figure class="tear" id="tear"><img alt="Kampagnenbild mit Anabel Fanke" loading="lazy"><figcaption>UBS × Locarno Film Festival</figcaption></figure></div>
 <div><ul class="logos" id="logos"></ul>
-<p class="note" style="margin-top:32px">Aktuelle Jobs 2026</p><table class="jobs" style="margin-top:4px"><tbody id="jobs"></tbody></table>
+<p class="note" id="jobs-h" style="margin-top:32px">Aktuelle Jobs 2026</p><table class="jobs" id="jobs-t" style="margin-top:4px"><tbody id="jobs"></tbody></table>
 </div>
 </div>
 </section>
@@ -383,6 +383,7 @@ const has=c=>c&&(c.images.length||c.videos.length);
 const w1=s=>String(s).trim().split(/\s+/)[0].toLowerCase();
 const findCl=n=>CL.find(c=>has(c)&&w1(c.name)===w1(n));
 document.getElementById("logos").innerHTML=CL.map((c,i)=>`<li class="z${c.size||"2"}">${has(c)?`<button class="cl" data-cl="${i}" aria-haspopup="dialog">${esc(c.name)}<sup aria-hidden="true">↗</sup></button>`:esc(c.name)}</li>`).join("");
+if(!jobs.length){document.getElementById("jobs-h").hidden=true;document.getElementById("jobs-t").hidden=true}
 document.getElementById("jobs").innerHTML=jobs.map(([a,b,c])=>{const k=findCl(a);return`<tr><td>${k?`<button class="cl" data-cl="${CL.indexOf(k)}" aria-haspopup="dialog">${esc(a)}</button>`:esc(a)}</td><td style="color:var(--mute)">${esc(b)}</td><td>${esc(c)}</td></tr>`}).join("");
 const jd=document.getElementById("jd");
 const openCl=i=>{const c=CL[i];if(!c)return;document.getElementById("jdt").textContent=c.name;document.getElementById("jdj").textContent=c.job||"";document.getElementById("jdg").innerHTML=c.videos.map(v=>`<div class="jv"><iframe src="${esc(vid(v))}" title="Video ${esc(c.name)}" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>`).join("")+c.images.map((s,k)=>`<img src="${esc(pic(s))}" alt="${esc(c.name)}, Bild ${k+1}" loading="lazy">`).join("");jd.showModal()};
